@@ -14,6 +14,37 @@
 // =============================================================
 
 const WORKOUTS = [
+  // ---------- Dec 4 practice ----------
+  {
+    name: "Dec 4 · Pass 1: Ladder",
+    mode: "turns",      // "turns" = no clock; tap "Next drill" when everyone's done
+    how: "Partners take turns",
+    note: "Quiet feet, eyes up. Clean feet beat fast feet. Jog back to the line after each turn.",
+    exercises: [
+      { name: "One Foot in Each Box",  gif: "gifs/ladder-quick-feet.svg",     turns: 2, cues: ["Go when your partner reaches the end"], why: "Quick first step" },
+      { name: "Two Feet in Each Box",  gif: "gifs/ladder-two-in.svg",         turns: 2, cues: ["Both feet in every box"], why: "Fast, light feet" },
+      { name: "Lateral Shuffle",       gif: "gifs/ladder-lateral-two-in.svg", turns: 2, turnsNote: "each direction", cues: ["Face sideways", "Go left, then right"], why: "Moving to ground balls" },
+      { name: "Icky Shuffle",          gif: "gifs/ladder-icky-shuffle.svg",   turns: 2, cues: ["In, in, out", "Switch sides every box"], why: "Footwork and rhythm" },
+      { name: "Ladder + Sprint",       gif: "gifs/ladder-sprint.svg",         turns: 2, cues: ["Run the ladder", "Sprint to the cone 5 yards past it"], why: "First step into a sprint, like running out a hit" }
+    ]
+  },
+  {
+    name: "Dec 4 · Pass 2: Strength Circuit",
+    note: "Both girls go at the same time. Water break, then repeat if time allows.",
+    work: 40,           // 40 seconds of work
+    rest: 20,           // 20 seconds to rest and switch
+    roundRest: 90,      // 90-second water break
+    rounds: 2,          // second round if time allows (tap Reset to stop early)
+    exercises: [
+      { name: "Goblet Squats",            gif: "gifs/goblet-squats.svg",        cues: ["Own light kettlebell (8–15 lbs)", "Sit back, chest up"] },
+      { name: "Push-Ups",                 gif: "gifs/push-ups.svg",             cues: ["Knees down is fine", "Good form beats more reps"] },
+      { name: "Rotational Med Ball Toss", gif: "gifs/med-ball-toss.svg",        cues: ["Stand sideways, toss like a swing", "Switch sides halfway"] },
+      { name: "Burpees",                  gif: "gifs/burpees.svg",              cues: ["Step back instead of jumping if needed", "Keep a steady pace"] },
+      { name: "Kettlebell Deadlifts",     gif: "gifs/kettlebell-deadlifts.svg", cues: ["Flat back, push hips back", "Stand tall"] },
+      { name: "Med Ball Slams",           gif: "gifs/med-ball-slams.svg",       cues: ["Lift overhead, slam to the ground", "Both girls face the same direction"] }
+    ]
+  },
+  // ---------- Saved workouts ----------
   {
     name: "Strength Stations",
     mode: "stations",   // "stations" = everyone works at once, then rotates to the next number

@@ -22,6 +22,10 @@ let soundOn = true, audio, wakeLock;
 
 // ---------- build the list of steps (get ready, work, rest, ...) ----------
 function buildSteps(w) {
+  if (w.mode === "turns") {
+    // Turns mode: no clock. One step per drill; the coach taps "Next drill".
+    return [...w.exercises.map((_, i) => ({ type: "turn", dur: 0, ex: i, round: 1 })), { type: "done", dur: 0, ex: 0, round: 1 }];
+  }
   const s = [{ type: "ready", dur: GET_READY, ex: 0, round: 1 }];
   for (let r = 1; r <= w.rounds; r++) {
     w.exercises.forEach((_, i) => {
@@ -44,7 +48,12 @@ function loadWorkout(i) {
   stepIndex = 0;
   remainingMs = steps[0].dur * 1000;
   const mins = Math.round(steps.reduce((t, s) => t + s.dur, 0) / 60);
-  els.settings.textContent = `${workout.work}s work · ${workout.rest}s rest · ${workout.rounds} rounds · about ${mins} min`;
+  const isTurns = workout.mode === "turns";
+  const summary = isTurns
+    ? `${workout.exercises.length} drills · tap Next drill when everyone's done`
+    : `${workout.work}s work · ${workout.rest}s rest · ${workout.rounds} rounds · about ${mins} min`;
+  els.settings.innerHTML = summary + (workout.note ? `<span class="note">${workout.note}</span>` : "");
+  els.skip.hidden = isTurns;
   els.list.innerHTML = workout.exercises.map((e, n) =>
     `<li data-i="${n}"><img src="${e.gif}" alt=""><span class="n">${e.name}</span><span class="tick" aria-hidden="true">✓</span></li>`
   ).join("");
@@ -66,10 +75,12 @@ function loadWorkout(i) {
 function render() {
   const step = steps[stepIndex];
   const ex = workout.exercises[step.ex];
-  const colors = { ready: "--ready", work: "--work", rest: "--rest", roundRest: "--rest", done: "--rest" };
+  const colors = { turn: "--work", ready: "--ready", work: "--work", rest: "--rest", roundRest: "--rest", done: "--rest" };
   document.documentElement.style.setProperty("--phase", `var(${colors[step.type]})`);
 
-  els.round.innerHTML = `<small>${workout.mode === "stations" ? "Lap" : "Round"}</small>${step.round} / ${workout.rounds}`;
+  els.round.innerHTML = workout.mode === "turns"
+    ? `<small>Drill</small>${step.type === "done" ? workout.exercises.length : step.ex + 1} / ${workout.exercises.length}`
+    : `<small>${workout.mode === "stations" ? "Lap" : "Round"}</small>${step.round} / ${workout.rounds}`;
   els.start.textContent = running ? "Pause" : (stepIndex === 0 && remainingMs === step.dur * 1000 ? "Start" : "Go");
   els.start.classList.toggle("pause", running);
 
@@ -86,8 +97,9 @@ function render() {
   }
 
   if (workout.mode === "stations") { renderStations(step); return; }
+  if (workout.mode === "turns") { renderTurns(step, ex); return; }
 
-  const labels = { ready: "Get ready", work: "Work", rest: "Rest · up next", roundRest: `Round break · round ${step.round} next` };
+  const labels = { ready: "Get ready", work: "Work", rest: "Rest · up next", roundRest: `Water break · round ${step.round} next` };
   els.phaseLabel.textContent = labels[step.type];
   els.exName.textContent = ex.name;
   if (els.gif.getAttribute("src") !== ex.gif) { els.gif.src = ex.gif; els.gif.alt = `${ex.name} demo`; }
@@ -104,6 +116,24 @@ function render() {
     : "Get in position.";
 
   markList(step.ex, false, step);
+}
+
+// Turns mode screen: show how many turns each girl takes, no countdown
+function renderTurns(step, ex) {
+  const total = workout.exercises.length;
+  els.round.innerHTML = `<small>Drill</small>${step.ex + 1} / ${total}`;
+  els.phaseLabel.textContent = workout.how || "Take turns";
+  els.exName.textContent = ex.name;
+  if (els.gif.getAttribute("src") !== ex.gif) { els.gif.src = ex.gif; els.gif.alt = `${ex.name} demo`; }
+  els.cues.innerHTML = (ex.cues || []).map((c) => `<li>${c}</li>`).join("") + (ex.why ? `<li class="why">★ ${ex.why}</li>` : "");
+  els.time.textContent = ex.turns;
+  els.bar.style.strokeDashoffset = 0;
+  const nextEx = workout.exercises[step.ex + 1];
+  els.next.innerHTML = `<b class="turns">turns each${ex.turnsNote ? " · " + ex.turnsNote : ""}</b>` +
+    (nextEx ? `Next: <b>${nextEx.name}</b>` : "Last drill!");
+  els.start.textContent = step.ex + 1 === total ? "Finish" : "Next drill";
+  els.start.classList.remove("pause");
+  markList(step.ex, false, { ...step, type: "work" });
 }
 
 // Station mode screen: everyone is working at once, so show the rotation instead of one exercise
@@ -129,7 +159,7 @@ function markList(current, allDone, step) {
     let done = allDone;
     if (step && !allDone) {
       // done = this exercise's "work" step for the current round is already behind us
-      done = steps.slice(0, stepIndex).some((s) => s.type === "work" && s.ex === i && s.round === step.round) && i !== current;
+      done = steps.slice(0, stepIndex).some((s) => (s.type === "work" || s.type === "turn") && s.ex === i && s.round === step.round) && i !== current;
     }
     li.classList.toggle("done", done);
   });
@@ -195,7 +225,14 @@ function releaseWake() { try { wakeLock?.release(); } catch (e) {} wakeLock = nu
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && running) keepAwake(); });
 
 // ---------- buttons ----------
-els.start.addEventListener("click", () => (running ? pause() : start()));
+els.start.addEventListener("click", () => {
+  if (workout.mode === "turns") {
+    if (steps[stepIndex].type === "done") { loadWorkout(els.picker.value); return; }
+    else nextStep(false);
+    return;
+  }
+  running ? pause() : start();
+});
 els.skip.addEventListener("click", () => { if (steps[stepIndex].type !== "done") nextStep(false); });
 els.reset.addEventListener("click", () => { releaseWake(); loadWorkout(els.picker.value); });
 els.sound.addEventListener("click", () => {
