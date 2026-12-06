@@ -33,7 +33,7 @@ const WORKOUTS = [
     ]
   },
   {
-    name: "Dec 4 · Pass 2: Strength Circuit",
+    name: "Strength Circuit",
     group: "Dec 4 practice",
     equipment: ["Kettlebell", "Med ball", "Partner"],
     note: "Both girls go at the same time. Water break, then repeat if time allows.",
@@ -77,7 +77,7 @@ const WORKOUTS = [
     work: 30,           // 30 seconds of drills (fast feet need short bursts)
     rest: 30,           // 30 seconds to recover and read the next drill
     roundRest: 60,      // 1 minute water break between rounds
-    rounds: 2,          // about 12 minutes
+    rounds: 3,          // about 12 minutes
     exercises: [
       { name: "Quick Feet",           gif: "gifs/ladder-quick-feet.svg",     cues: ["One foot in each box", "Light on your toes"], why: "Gold = left foot, blue = right foot" },
       { name: "Two In",               gif: "gifs/ladder-two-in.svg",         cues: ["Both feet in every box", "Pump your arms"] },
@@ -95,7 +95,7 @@ const WORKOUTS = [
     work: 30,           // 30 seconds of drills (full speed, so keep it short)
     rest: 30,           // 30 seconds to recover and read the next drill
     roundRest: 60,      // 1 minute water break between rounds
-    rounds: 2,          // about 12 minutes
+    rounds: 3,          // about 12 minutes
     exercises: [
       { name: "Zig-Zag",        gif: "gifs/cones-zig-zag.svg",  cues: ["Sprint cone to cone", "Plant your outside foot and cut"], why: "Solid = sprint · dashed = shuffle · dots = backpedal" },
       { name: "5-10-5 Shuttle", gif: "gifs/cones-5-10-5.svg",   cues: ["Start in the middle", "Touch the line each time"] },
