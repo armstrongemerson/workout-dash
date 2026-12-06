@@ -35,6 +35,8 @@ body {
   grid-template-rows: auto 1fr auto;
   gap: 16px;
   padding-block: 16px;
+  /* Home-screen app on iPhone: keep the header below the clock and notch */
+  padding-top: max(16px, calc(env(safe-area-inset-top, 0px) + 8px));
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
@@ -197,12 +199,12 @@ button:focus-visible, select:focus-visible { outline: 3px solid var(--chalk); ou
   .app { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
   .app { gap: 12px; }
   .topbar { flex-wrap: nowrap; gap: 10px; }
-  .brand img { height: 40px; max-width: 42vw; }
+  .brand img { height: 48px; max-width: 42vw; }
   .round { margin-left: auto; font-size: 20px; white-space: nowrap; }
   .round small { font-size: 13px; }
-  .menu-btn { font-size: 22px; padding: 0 14px; min-height: 48px; flex: none; }
+  .menu-btn { font-size: 22px; padding: 0 16px; min-height: 56px; min-width: 56px; flex: none; }
   .menu-word { display: none; }
-  .app.show-menu .brand img { height: 48px; }
+  .app.show-menu .brand img { height: 56px; }
   .stage { padding: 14px; gap: 10px; }
   .ex-name { font-size: clamp(30px, 9vw, 40px); }
   /* Timer right under the exercise name on phones */
