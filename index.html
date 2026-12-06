@@ -21,11 +21,14 @@
 <div class="app">
   <header class="topbar">
     <h1 class="brand"><img src="logo.png" alt="Streator Sparks"></h1>
-    <label class="picker" for="picker">Workout
-      <select id="picker"></select>
-    </label>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="All workouts">☰<span class="menu-word"> Workouts</span></button>
     <div class="round" id="round" aria-live="polite"></div>
   </header>
+
+  <section class="menu" id="menu" hidden>
+    <h2 class="menu-title">Pick a workout</h2>
+    <div id="menuGroups"></div>
+  </section>
 
   <main class="main">
     <section class="stage" id="stage" aria-live="polite">

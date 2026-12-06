@@ -7,7 +7,7 @@ const GET_READY = 10; // seconds of "get ready" before the first exercise
 
 const $ = (id) => document.getElementById(id);
 const els = {
-  picker: $("picker"), round: $("round"), stage: $("stage"), phaseLabel: $("phaseLabel"),
+  menu: $("menu"), menuGroups: $("menuGroups"), menuBtn: $("menuBtn"), round: $("round"), stage: $("stage"), phaseLabel: $("phaseLabel"),
   exName: $("exName"), gif: $("gif"), cues: $("cues"), time: $("time"), bar: $("bar"),
   next: $("next"), list: $("list"), settings: $("settings"), stations: $("stations"),
   app: document.querySelector(".app"),
@@ -17,7 +17,7 @@ const els = {
 const RING = 2 * Math.PI * 54; // circumference of the timer circle
 els.bar.style.strokeDasharray = RING;
 
-let workout, steps, stepIndex, remainingMs, endsAt, running, ticker, lastBeep;
+let currentIndex = 0, workout, steps, stepIndex, remainingMs, endsAt, running, ticker, lastBeep;
 let soundOn = true, audio, wakeLock;
 
 // ---------- build the list of steps (get ready, work, rest, ...) ----------
@@ -41,13 +41,14 @@ function buildSteps(w) {
 
 // ---------- load a workout ----------
 function loadWorkout(i) {
-  workout = WORKOUTS[i];
+  currentIndex = Number(i);
+  workout = WORKOUTS[currentIndex];
   steps = buildSteps(workout);
   stopTicker();
   running = false;
   stepIndex = 0;
   remainingMs = steps[0].dur * 1000;
-  const mins = Math.round(steps.reduce((t, s) => t + s.dur, 0) / 60);
+  const mins = totalMinutes(workout);
   const isTurns = workout.mode === "turns";
   const summary = isTurns
     ? `${workout.exercises.length} drills · tap Next drill when everyone's done`
@@ -69,6 +70,55 @@ function loadWorkout(i) {
     (e.why ? `<span class="why">★ ${e.why}</span>` : "") + `</li>`
   ).join("") : "";
   render();
+}
+
+function totalMinutes(w) { return Math.round(buildSteps(w).reduce((t, s) => t + s.dur, 0) / 60); }
+
+// ---------- workout menu (big cards instead of a dropdown) ----------
+// Each workout gets its own link, like #w-speed-ladder, so you can text it to the team.
+const slug = (w) => "w-" + w.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const TYPE = { stations: "Stations", turns: "Take turns" };
+
+function buildMenu() {
+  const groups = [];
+  WORKOUTS.forEach((w, i) => {
+    const name = w.group || "Workouts";
+    let g = groups.find((x) => x.name === name);
+    if (!g) groups.push((g = { name, items: [] }));
+    g.items.push({ w, i });
+  });
+  els.menuGroups.innerHTML = groups.map((g) => `
+    <h3 class="menu-group">${g.name}</h3>
+    <div class="cards">${g.items.map(({ w }) => {
+      const length = w.mode === "turns" ? `${w.exercises.length} drills` : `about ${totalMinutes(w)} min`;
+      const gear = (w.equipment || []).length
+        ? w.equipment.map((e) => `<span class="chip">${e}</span>`).join("")
+        : `<span class="chip ok">No equipment</span>`;
+      return `<a class="card" href="#${slug(w)}">
+        <span class="card-type">${TYPE[w.mode] || "Timed circuit"} · ${length}</span>
+        <span class="card-name">${w.name}</span>
+        <span class="card-moves">${w.exercises.map((e) => e.name).join(" · ")}</span>
+        <span class="card-gear">${gear}</span>
+      </a>`;
+    }).join("")}</div>`).join("");
+}
+
+function showMenu() {
+  stopTicker(); running = false; releaseWake();
+  els.app.classList.add("show-menu");
+  els.menu.hidden = false;
+  document.title = "Circuit Coach";
+  window.scrollTo(0, 0);
+}
+
+function route() {
+  const i = WORKOUTS.findIndex((w) => "#" + slug(w) === location.hash);
+  if (i < 0) return showMenu();
+  els.app.classList.remove("show-menu");
+  els.menu.hidden = true;
+  document.title = `${WORKOUTS[i].name} · Circuit Coach`;
+  loadWorkout(i);
+  window.scrollTo(0, 0);
 }
 
 // ---------- draw the screen ----------
@@ -188,7 +238,7 @@ function nextStep(fromTimer) {
 }
 
 function start() {
-  if (steps[stepIndex].type === "done") { loadWorkout(els.picker.value); }
+  if (steps[stepIndex].type === "done") { loadWorkout(currentIndex); }
   unlockAudio();
   running = true;
   endsAt = Date.now() + remainingMs;
@@ -227,20 +277,22 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 // ---------- buttons ----------
 els.start.addEventListener("click", () => {
   if (workout.mode === "turns") {
-    if (steps[stepIndex].type === "done") { loadWorkout(els.picker.value); return; }
+    if (steps[stepIndex].type === "done") { loadWorkout(currentIndex); return; }
     else nextStep(false);
     return;
   }
   running ? pause() : start();
 });
 els.skip.addEventListener("click", () => { if (steps[stepIndex].type !== "done") nextStep(false); });
-els.reset.addEventListener("click", () => { releaseWake(); loadWorkout(els.picker.value); });
+els.reset.addEventListener("click", () => { releaseWake(); loadWorkout(currentIndex); });
 els.sound.addEventListener("click", () => {
   soundOn = !soundOn;
   els.sound.textContent = soundOn ? "Sound on" : "Sound off";
   els.sound.setAttribute("aria-pressed", String(soundOn));
 });
-els.picker.innerHTML = WORKOUTS.map((w, i) => `<option value="${i}">${w.name}</option>`).join("");
-els.picker.addEventListener("change", () => { releaseWake(); loadWorkout(els.picker.value); });
+els.menuBtn.addEventListener("click", () => { location.hash = "workouts"; });
+window.addEventListener("hashchange", route);
+buildMenu();
 
 loadWorkout(0);
+route();

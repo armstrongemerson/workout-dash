@@ -8,6 +8,8 @@
 //  rounds    = how many times through the list
 //  gif       = picture file in the "gifs" folder (.gif or .svg)
 //  cues      = short coaching reminders shown on screen
+//  group     = which section of the menu it shows up in
+//  equipment = what she needs (leave [] for "No equipment")
 //
 //  Tip: copy a whole { ... } block, paste it, and change the words.
 //  Keep the commas between blocks!
@@ -17,6 +19,8 @@ const WORKOUTS = [
   // ---------- Dec 4 practice ----------
   {
     name: "Dec 4 · Pass 1: Ladder",
+    group: "Dec 4 practice",
+    equipment: ["Agility ladder", "Cone"],
     mode: "turns",      // "turns" = no clock; tap "Next drill" when everyone's done
     how: "Partners take turns",
     note: "Quiet feet, eyes up. Clean feet beat fast feet. Jog back to the line after each turn.",
@@ -30,6 +34,8 @@ const WORKOUTS = [
   },
   {
     name: "Dec 4 · Pass 2: Strength Circuit",
+    group: "Dec 4 practice",
+    equipment: ["Kettlebell", "Med ball", "Partner"],
     note: "Both girls go at the same time. Water break, then repeat if time allows.",
     work: 40,           // 40 seconds of work
     rest: 20,           // 20 seconds to rest and switch
@@ -47,6 +53,8 @@ const WORKOUTS = [
   // ---------- Saved workouts ----------
   {
     name: "Strength Stations",
+    group: "Team workouts",
+    equipment: ["Jump rope", "Kettlebell", "Bands"],
     mode: "stations",   // "stations" = everyone works at once, then rotates to the next number
     work: 40,           // 40 seconds of work
     rest: 20,           // 20 seconds to rotate
@@ -63,6 +71,8 @@ const WORKOUTS = [
   },
   {
     name: "Speed Ladder",
+    group: "Team workouts",
+    equipment: ["Agility ladder"],
     // Everyone does the same drill: go through the ladder, jog back to the end of the line, repeat.
     work: 30,           // 30 seconds of drills (fast feet need short bursts)
     rest: 30,           // 30 seconds to recover and read the next drill
@@ -79,6 +89,8 @@ const WORKOUTS = [
   },
   {
     name: "Cone Agility",
+    group: "Team workouts",
+    equipment: ["Cones"],
     // Everyone does the same drill: run it, jog back to the end of your line, repeat.
     work: 30,           // 30 seconds of drills (full speed, so keep it short)
     rest: 30,           // 30 seconds to recover and read the next drill
@@ -95,6 +107,8 @@ const WORKOUTS = [
   },
   {
     name: "Full Body Blast",
+    group: "Team workouts",
+    equipment: [],
     work: 40,
     rest: 20,
     roundRest: 60,

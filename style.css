@@ -43,12 +43,30 @@ body {
 .topbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .brand { font-family: var(--display); font-weight: 800; font-size: 28px; letter-spacing: .04em; text-transform: uppercase; margin: 0; }
 .brand img { display: block; height: 64px; width: auto; max-width: 60vw; }
-.picker { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 15px; }
-select {
-  font: inherit; font-size: 18px; color: var(--chalk);
-  background: var(--panel); border: 2px solid var(--line); border-radius: 10px;
-  padding: 8px 12px; min-height: 48px;
+.menu-btn { min-height: 52px; min-width: 0; padding: 0 20px; font-size: 22px; }
+.app.show-menu .menu-btn,
+.app.show-menu .round,
+.app.show-menu .main,
+.app.show-menu .controls { display: none; }
+
+/* ---------- workout menu ---------- */
+.menu { display: flex; flex-direction: column; gap: 12px; min-width: 0; align-self: start; }
+.menu-title { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(36px, 6vw, 56px); text-transform: uppercase; line-height: 1; }
+.menu-group { margin: 12px 0 0; font-family: var(--display); font-size: 20px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; margin-top: 8px; }
+.card {
+  display: flex; flex-direction: column; gap: 8px; min-width: 0;
+  background: var(--panel); border: 2px solid var(--line); border-radius: 18px; padding: 18px;
+  color: var(--chalk); text-decoration: none; -webkit-user-select: none;
 }
+.card:active { transform: scale(.98); }
+.card:hover, .card:focus-visible { border-color: var(--work); outline: none; }
+.card-type { font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--work); }
+.card-name { font-family: var(--display); font-weight: 800; font-size: 30px; text-transform: uppercase; line-height: 1.05; }
+.card-moves { color: var(--muted); font-size: 15px; line-height: 1.4; }
+.card-gear { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 4px; }
+.chip { border: 2px solid var(--line); border-radius: 999px; padding: 3px 12px; font-size: 14px; font-weight: 600; }
+.chip.ok { border-color: var(--rest); color: var(--rest); }
 .round {
   margin-left: auto; font-family: var(--display); font-size: 26px; font-weight: 700;
   letter-spacing: .06em; text-transform: uppercase; font-variant-numeric: tabular-nums;
@@ -174,9 +192,34 @@ button:focus-visible, select:focus-visible { outline: 3px solid var(--chalk); ou
   .stations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 480px) {
-  button { min-width: 0; flex: 1 1 40%; font-size: 22px; }
-  button.primary { min-width: 0; flex-basis: 100%; }
-  .round { margin-left: 0; }
+  .app { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+  .app { gap: 12px; }
+  .topbar { flex-wrap: nowrap; gap: 10px; }
+  .brand img { height: 40px; max-width: 42vw; }
+  .round { margin-left: auto; font-size: 20px; white-space: nowrap; }
+  .round small { font-size: 13px; }
+  .menu-btn { font-size: 22px; padding: 0 14px; min-height: 48px; flex: none; }
+  .menu-word { display: none; }
+  .app.show-menu .brand img { height: 48px; }
+  .stage { padding: 14px; gap: 10px; }
+  .ex-name { font-size: clamp(30px, 9vw, 40px); }
+  /* Timer right under the exercise name on phones */
+  .clock { order: 1; grid-auto-flow: column; justify-content: center; align-items: center; gap: 14px; }
+  .figure, .stations { order: 2; }
+  .round { order: 1; }
+  .menu-btn { order: 2; }
+  .ring { width: min(38vw, 150px); }
+  .time { font-size: 56px; }
+  .next { max-width: 150px; text-align: left; font-size: 15px; }
+  .figure img { max-height: 28vh; }
+  /* Buttons stay pinned to the bottom of a phone screen, so the timer never scrolls away from Pause */
+  .controls {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 5; flex-wrap: nowrap; gap: 8px;
+    background: var(--floor); border-top: 2px solid var(--line);
+    padding: 10px max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+  }
+  .controls button { min-width: 0; min-height: 60px; padding: 0 8px; font-size: 17px; letter-spacing: .04em; flex: 1 1 0; }
+  .controls button.primary { flex: 2 1 0; font-size: 22px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

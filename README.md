@@ -25,6 +25,19 @@ Open **`workout.js`** and edit the words and numbers. That's the only file you n
 2. Under **Branch**, choose `main` and `/ (root)`, then click **Save**.
 3. Wait about 1 minute. Your link will be `https://armstrongemerson.github.io/workout-dash/`.
 
+## Share with the team 📲
+
+Send the athletes this link. It opens on the workout menu:
+**https://armstrongemerson.github.io/workout-dash/**
+
+Every workout also has its own link, so you can text the exact workout for home:
+- Speed Ladder: `https://armstrongemerson.github.io/workout-dash/#w-speed-ladder`
+- Cone Agility: `https://armstrongemerson.github.io/workout-dash/#w-cone-agility`
+
+(Tip: open a workout, then copy the link from Safari's address bar.)
+
+On a phone, tap **Share → Add to Home Screen** to keep it like an app.
+
 ## Set up the iPad 📱
 
 1. Open your link in **Safari**.
