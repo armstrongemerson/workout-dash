@@ -59,7 +59,7 @@ const WORKOUTS = [
   },
   // ---------- Strength circuits ----------
   {
-    name: "Strength Circuit",
+    name: "Strength Circuit 1",
     group: "Strength circuits",
     equipment: ["Kettlebell", "Med ball", "Partner"],
     note: "Both girls go at the same time. Water break, then repeat if time allows.",
@@ -77,7 +77,7 @@ const WORKOUTS = [
     ]
   },
   {
-    name: "Strength Stations",
+    name: "Strength Circuit 2",
     group: "Strength circuits",
     equipment: ["Jump rope", "Kettlebell", "Bands"],
     mode: "stations",   // "stations" = everyone works at once, then rotates to the next number
@@ -117,7 +117,7 @@ const WORKOUTS = [
     group: "Do at home workouts",
     equipment: [],
     mode: "reps",       // "reps" = tap Next after each move; holds and rest use the timer
-    note: "Power for hitting and running. Done with 3 rounds and still have energy? Do the whole workout again!",
+    note: "Done with 3 rounds and still have energy? Do the whole workout again!",
     finish: "Still have energy? Tap Again and do the whole workout one more time!",
     rounds: 3,          // 3 rounds
     roundRest: 60,      // rest 1 minute between rounds
@@ -134,7 +134,7 @@ const WORKOUTS = [
     group: "Do at home workouts",
     equipment: [],
     mode: "reps",
-    note: "Bat speed and throwing. Done with 3 rounds and still have energy? Do the whole workout again!",
+    note: "Done with 3 rounds and still have energy? Do the whole workout again!",
     finish: "Still have energy? Tap Again and do the whole workout one more time!",
     rounds: 3,
     roundRest: 60,
