@@ -16,47 +16,10 @@
 // =============================================================
 
 const WORKOUTS = [
-  // ---------- Dec 4 practice ----------
-  {
-    name: "Strength Circuit",
-    group: "Dec 4 practice",
-    equipment: ["Kettlebell", "Med ball", "Partner"],
-    note: "Both girls go at the same time. Water break, then repeat if time allows.",
-    work: 40,           // 40 seconds of work
-    rest: 20,           // 20 seconds to rest and switch
-    roundRest: 90,      // 90-second water break
-    rounds: 2,          // second round if time allows (tap Reset to stop early)
-    exercises: [
-      { name: "Goblet Squats",            gif: "gifs/goblet-squats.svg",        cues: ["Own light kettlebell (8–15 lbs)", "Sit back, chest up"] },
-      { name: "Push-Ups",                 gif: "gifs/push-ups.svg",             cues: ["Knees down is fine", "Good form beats more reps"] },
-      { name: "Rotational Med Ball Toss", gif: "gifs/med-ball-toss.svg",        cues: ["Stand sideways, toss like a swing", "Switch sides halfway"] },
-      { name: "Burpees",                  gif: "gifs/burpees.svg",              cues: ["Step back instead of jumping if needed", "Keep a steady pace"] },
-      { name: "Kettlebell Deadlifts",     gif: "gifs/kettlebell-deadlifts.svg", cues: ["Flat back, push hips back", "Stand tall"] },
-      { name: "Med Ball Slams",           gif: "gifs/med-ball-slams.svg",       cues: ["Lift overhead, slam to the ground", "Both girls face the same direction"] }
-    ]
-  },
-  // ---------- Saved workouts ----------
-  {
-    name: "Strength Stations",
-    group: "Team workouts",
-    equipment: ["Jump rope", "Kettlebell", "Bands"],
-    mode: "stations",   // "stations" = everyone works at once, then rotates to the next number
-    work: 40,           // 40 seconds of work
-    rest: 20,           // 20 seconds to rotate
-    roundRest: 20,      // also 20 seconds to rotate between laps
-    rounds: 2,          // go around twice (about 12 minutes)
-    exercises: [
-      { name: "Jump Rope",             gif: "gifs/jump-rope.svg",            cues: ["Stay in place, steady rhythm", "No room? Do \"air rope\""] },
-      { name: "Goblet Squats",         gif: "gifs/goblet-squats.svg",        cues: ["Bell at chest", "Sit back, chest up"] },
-      { name: "Band Rows",             gif: "gifs/band-rows.svg",            cues: ["Stand on the band, flat back", "Pull handles to hips"], why: "Builds the back that protects throwing arms" },
-      { name: "Push-Ups",              gif: "gifs/push-ups.svg",             cues: ["Knees are fine", "Quality reps"] },
-      { name: "Kettlebell Deadlifts",  gif: "gifs/kettlebell-deadlifts.svg", cues: ["Push hips back, flat back", "Stand tall"], why: "Hip power for hitting and throwing" },
-      { name: "Band Pull-Aparts",      gif: "gifs/band-pull-aparts.svg",     cues: ["Straight arms at chest height", "Squeeze shoulder blades"], why: "Arm care" }
-    ]
-  },
+  // ---------- Speed & agility ----------
   {
     name: "Speed Ladder",
-    group: "Team workouts",
+    group: "Speed & agility",
     equipment: ["Agility ladder", "Cone"],
     mode: "turns",      // "turns" = no clock; tap "Next drill" when everyone's done
     how: "Partners take turns",
@@ -73,7 +36,7 @@ const WORKOUTS = [
   },
   {
     name: "Cone Agility",
-    group: "Team workouts",
+    group: "Speed & agility",
     equipment: ["Cones"],
     // Everyone does the same drill: run it, jog back to the end of your line, repeat.
     work: 30,           // 30 seconds of drills (full speed, so keep it short)
@@ -89,9 +52,46 @@ const WORKOUTS = [
       { name: "Star Drill",     gif: "gifs/cones-star.svg",     cues: ["Sprint out, backpedal back", "Hit all 4 cones"] }
     ]
   },
+  // ---------- Strength circuits ----------
+  {
+    name: "Strength Circuit",
+    group: "Strength circuits",
+    equipment: ["Kettlebell", "Med ball", "Partner"],
+    note: "Both girls go at the same time. Water break, then repeat if time allows.",
+    work: 40,           // 40 seconds of work
+    rest: 20,           // 20 seconds to rest and switch
+    roundRest: 90,      // 90-second water break
+    rounds: 2,          // second round if time allows (tap Reset to stop early)
+    exercises: [
+      { name: "Goblet Squats",            gif: "gifs/goblet-squats.svg",        cues: ["Own light kettlebell (8–15 lbs)", "Sit back, chest up"] },
+      { name: "Push-Ups",                 gif: "gifs/push-ups.svg",             cues: ["Knees down is fine", "Good form beats more reps"] },
+      { name: "Rotational Med Ball Toss", gif: "gifs/med-ball-toss.svg",        cues: ["Stand sideways, toss like a swing", "Switch sides halfway"] },
+      { name: "Burpees",                  gif: "gifs/burpees.svg",              cues: ["Step back instead of jumping if needed", "Keep a steady pace"] },
+      { name: "Kettlebell Deadlifts",     gif: "gifs/kettlebell-deadlifts.svg", cues: ["Flat back, push hips back", "Stand tall"] },
+      { name: "Med Ball Slams",           gif: "gifs/med-ball-slams.svg",       cues: ["Lift overhead, slam to the ground", "Both girls face the same direction"] }
+    ]
+  },
+  {
+    name: "Strength Stations",
+    group: "Strength circuits",
+    equipment: ["Jump rope", "Kettlebell", "Bands"],
+    mode: "stations",   // "stations" = everyone works at once, then rotates to the next number
+    work: 40,           // 40 seconds of work
+    rest: 20,           // 20 seconds to rotate
+    roundRest: 20,      // also 20 seconds to rotate between laps
+    rounds: 2,          // go around twice (about 12 minutes)
+    exercises: [
+      { name: "Jump Rope",             gif: "gifs/jump-rope.svg",            cues: ["Stay in place, steady rhythm", "No room? Do \"air rope\""] },
+      { name: "Goblet Squats",         gif: "gifs/goblet-squats.svg",        cues: ["Bell at chest", "Sit back, chest up"] },
+      { name: "Band Rows",             gif: "gifs/band-rows.svg",            cues: ["Stand on the band, flat back", "Pull handles to hips"], why: "Builds the back that protects throwing arms" },
+      { name: "Push-Ups",              gif: "gifs/push-ups.svg",             cues: ["Knees are fine", "Quality reps"] },
+      { name: "Kettlebell Deadlifts",  gif: "gifs/kettlebell-deadlifts.svg", cues: ["Push hips back, flat back", "Stand tall"], why: "Hip power for hitting and throwing" },
+      { name: "Band Pull-Aparts",      gif: "gifs/band-pull-aparts.svg",     cues: ["Straight arms at chest height", "Squeeze shoulder blades"], why: "Arm care" }
+    ]
+  },
   {
     name: "Full Body Blast",
-    group: "Team workouts",
+    group: "Strength circuits",
     equipment: [],
     work: 40,
     rest: 20,
@@ -105,5 +105,5 @@ const WORKOUTS = [
       { name: "Lunges",            gif: "gifs/lunges.svg",            cues: ["Front knee over ankle", "Switch legs each rep"] },
       { name: "Mountain Climbers", gif: "gifs/mountain-climbers.svg", cues: ["Hips low", "Drive knees to chest"] }
     ]
-  },
+  }
 ];
