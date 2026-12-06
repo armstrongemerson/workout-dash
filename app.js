@@ -26,6 +26,20 @@ function buildSteps(w) {
     // Turns mode: no clock. One step per drill; the coach taps "Next drill".
     return [...w.exercises.map((_, i) => ({ type: "turn", dur: 0, ex: i, round: 1 })), { type: "done", dur: 0, ex: 0, round: 1 }];
   }
+  if (w.mode === "reps") {
+    // Reps mode: count reps (tap Next), timed holds (tap Start hold), auto-timed rest between rounds.
+    const s = [];
+    for (let r = 1; r <= w.rounds; r++) {
+      w.exercises.forEach((e, i) => {
+        if (e.seconds) {
+          for (let side = 1; side <= (e.perSide ? 2 : 1); side++) s.push({ type: "hold", dur: e.seconds, ex: i, round: r, side: e.perSide ? side : 0 });
+        } else s.push({ type: "rep", dur: 0, ex: i, round: r });
+      });
+      if (r < w.rounds && w.roundRest > 0) s.push({ type: "roundRest", dur: w.roundRest, ex: 0, round: r + 1 });
+    }
+    s.push({ type: "done", dur: 0, ex: 0, round: w.rounds });
+    return s;
+  }
   const s = [{ type: "ready", dur: GET_READY, ex: 0, round: 1 }];
   for (let r = 1; r <= w.rounds; r++) {
     w.exercises.forEach((_, i) => {
@@ -52,6 +66,8 @@ function loadWorkout(i) {
   const isTurns = workout.mode === "turns";
   const summary = isTurns
     ? `${workout.exercises.length} drills · tap Next drill when everyone's done`
+    : workout.mode === "reps"
+    ? `${workout.rounds} rounds · ${workout.roundRest}s rest between rounds · tap Next after each move`
     : `${workout.work}s work · ${workout.rest}s rest · ${workout.rounds} rounds · about ${mins} min`;
   els.settings.innerHTML = summary + (workout.note ? `<span class="note">${workout.note}</span>` : "");
   els.skip.hidden = isTurns;
@@ -77,7 +93,7 @@ function totalMinutes(w) { return Math.round(buildSteps(w).reduce((t, s) => t + 
 // ---------- workout menu (big cards instead of a dropdown) ----------
 // Each workout gets its own link, like #w-speed-ladder, so you can text it to the team.
 const slug = (w) => "w-" + w.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const TYPE = { stations: "Stations", turns: "Take turns" };
+const TYPE = { stations: "Stations", turns: "Take turns", reps: "Reps" };
 
 function buildMenu() {
   const groups = [];
@@ -90,7 +106,9 @@ function buildMenu() {
   els.menuGroups.innerHTML = groups.map((g) => `
     <h3 class="menu-group">${g.name}</h3>
     <div class="cards">${g.items.map(({ w }) => {
-      const length = w.mode === "turns" ? `${w.exercises.length} drills` : `about ${totalMinutes(w)} min`;
+      const length = w.mode === "turns" ? `${w.exercises.length} drills`
+        : w.mode === "reps" ? `${w.rounds} rounds · ${w.exercises.length} moves`
+        : `about ${totalMinutes(w)} min`;
       const gear = (w.equipment || []).length
         ? w.equipment.map((e) => `<span class="chip">${e}</span>`).join("")
         : `<span class="chip ok">No equipment</span>`;
@@ -125,7 +143,7 @@ function route() {
 function render() {
   const step = steps[stepIndex];
   const ex = workout.exercises[step.ex];
-  const colors = { turn: "--work", ready: "--ready", work: "--work", rest: "--rest", roundRest: "--rest", done: "--rest" };
+  const colors = { rep: "--work", hold: "--work", turn: "--work", ready: "--ready", work: "--work", rest: "--rest", roundRest: "--rest", done: "--rest" };
   document.documentElement.style.setProperty("--phase", `var(${colors[step.type]})`);
 
   els.round.innerHTML = workout.mode === "turns"
@@ -148,6 +166,7 @@ function render() {
 
   if (workout.mode === "stations") { renderStations(step); return; }
   if (workout.mode === "turns") { renderTurns(step, ex); return; }
+  if (workout.mode === "reps") { renderReps(step, ex); return; }
 
   const labels = { ready: "Get ready", work: "Work", rest: "Rest · up next", roundRest: `Water break · round ${step.round} next` };
   els.phaseLabel.textContent = labels[step.type];
@@ -188,6 +207,35 @@ function renderTurns(step, ex) {
   markList(step.ex, false, { ...step, type: "work" });
 }
 
+// Reps mode screen: rep count to tap through, countdown for holds and rest
+function renderReps(step, ex) {
+  const isRest = step.type === "roundRest";
+  els.phaseLabel.textContent = isRest ? `Rest · round ${step.round} next` : step.type === "hold" ? "Hold" : "Reps";
+  els.exName.textContent = ex.name;
+  els.exName.classList.toggle("long", ex.name.length > 16);
+  if (els.gif.getAttribute("src") !== ex.gif) { els.gif.src = ex.gif; els.gif.alt = `${ex.name} demo`; }
+  els.cues.innerHTML = (ex.cues || []).map((c) => `<li>${c}</li>`).join("") + (ex.why ? `<li class="why">★ ${ex.why}</li>` : "");
+  const after = steps[stepIndex + 1];
+  const upNext = after && after.type !== "done" && after.ex !== step.ex ? `Next: <b>${workout.exercises[after.ex].name}</b>` : "";
+
+  if (step.type === "rep") {
+    els.time.textContent = ex.reps;
+    els.bar.style.strokeDashoffset = 0;
+    els.next.innerHTML = `<b class="turns">${ex.unit || "reps"}</b>${upNext}`;
+    els.start.textContent = after.type === "done" ? "Finish" : "Next";
+  } else {
+    els.time.textContent = Math.ceil(remainingMs / 1000);
+    els.bar.style.strokeDashoffset = RING * (1 - remainingMs / (step.dur * 1000));
+    const label = isRest ? "Get some water"
+      : step.side === 1 ? "seconds · side 1" : step.side === 2 ? "seconds · side 2" : "seconds";
+    els.next.innerHTML = `<b class="turns">${label}</b>${isRest ? "Up next: <b>" + ex.name + "</b>" : upNext}`;
+    const fresh = remainingMs === step.dur * 1000;
+    els.start.textContent = running ? "Pause" : step.type === "hold" && fresh ? "Start hold" : "Go";
+  }
+  els.start.classList.toggle("pause", running);
+  markList(step.ex, false, step);
+}
+
 // Station mode screen: everyone is working at once, so show the rotation instead of one exercise
 function renderStations(step) {
   const total = workout.exercises.length;
@@ -211,7 +259,7 @@ function markList(current, allDone, step) {
     let done = allDone;
     if (step && !allDone) {
       // done = this exercise's "work" step for the current round is already behind us
-      done = steps.slice(0, stepIndex).some((s) => (s.type === "work" || s.type === "turn") && s.ex === i && s.round === step.round) && i !== current;
+      done = steps.slice(0, stepIndex).some((s) => ["work", "turn", "rep", "hold"].includes(s.type) && s.ex === i && s.round === step.round) && i !== current;
     }
     li.classList.toggle("done", done);
   });
@@ -232,6 +280,12 @@ function nextStep(fromTimer) {
   remainingMs = step.dur * 1000;
   lastBeep = null;
   if (step.type === "done") { stopTicker(); running = false; if (fromTimer) beep(880, 0.8); releaseWake(); }
+  else if (step.dur === 0 || (step.type === "hold" && steps[stepIndex - 1].type !== "hold")) {
+    // A step with no clock (reps), or a new hold: stop the timer and wait for a tap
+    // (side 2 of a side plank keeps going on its own)
+    if (fromTimer) beep(990, 0.45);
+    stopTicker(); running = false;
+  }
   else {
     if (fromTimer) beep(step.type === "work" ? 990 : 520, 0.45);
     if (running) endsAt = Date.now() + remainingMs;
@@ -277,7 +331,18 @@ function releaseWake() { try { wakeLock?.release(); } catch (e) {} wakeLock = nu
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && running) keepAwake(); });
 
 // ---------- buttons ----------
+// In reps mode, tapping Next on the last move of a round starts the rest timer by itself
+function autoStartRest() { if (workout.mode === "reps" && steps[stepIndex].type === "roundRest") start(); }
+
 els.start.addEventListener("click", () => {
+  if (workout.mode === "reps") {
+    const st = steps[stepIndex];
+    unlockAudio(); keepAwake();
+    if (st.type === "done") { loadWorkout(currentIndex); return; }
+    if (st.dur === 0) { nextStep(false); autoStartRest(); return; }
+    running ? pause() : start();
+    return;
+  }
   if (workout.mode === "turns") {
     if (steps[stepIndex].type === "done") { loadWorkout(currentIndex); return; }
     else nextStep(false);
@@ -285,7 +350,7 @@ els.start.addEventListener("click", () => {
   }
   running ? pause() : start();
 });
-els.skip.addEventListener("click", () => { if (steps[stepIndex].type !== "done") nextStep(false); });
+els.skip.addEventListener("click", () => { if (steps[stepIndex].type !== "done") { nextStep(false); autoStartRest(); } });
 els.reset.addEventListener("click", () => { releaseWake(); loadWorkout(currentIndex); });
 els.sound.addEventListener("click", () => {
   soundOn = !soundOn;

@@ -8,6 +8,10 @@
 //  rounds    = how many times through the list
 //  gif       = picture file in the "gifs" folder (.gif or .svg)
 //  cues      = short coaching reminders shown on screen
+//
+//  mode: "reps" workouts use these instead of work/rest:
+//  reps      = how many (add unit: "per leg" or "per side" if needed)
+//  seconds   = a timed hold, like a wall sit (add perSide: true for both sides)
 //  group     = which section of the menu it shows up in
 //  equipment = what she needs (leave [] for "No equipment")
 //
@@ -104,6 +108,55 @@ const WORKOUTS = [
       { name: "Push-Ups",          gif: "gifs/push-ups.svg",          cues: ["Straight line head to heels", "Knees down is OK!"] },
       { name: "Lunges",            gif: "gifs/lunges.svg",            cues: ["Front knee over ankle", "Switch legs each rep"] },
       { name: "Mountain Climbers", gif: "gifs/mountain-climbers.svg", cues: ["Hips low", "Drive knees to chest"] }
+    ]
+  },
+  // ---------- Do at home workouts ----------
+  {
+    name: "Strong Legs",
+    group: "Do at home workouts",
+    equipment: [],
+    mode: "reps",       // "reps" = tap Next after each move; holds and rest use the timer
+    note: "Power for hitting and running.",
+    rounds: 3,          // 3 rounds
+    roundRest: 60,      // rest 1 minute between rounds
+    exercises: [
+      { name: "Bodyweight Squats", gif: "gifs/squats.svg",        reps: 15, cues: ["Chest up", "Sit back like a chair"] },
+      { name: "Lunges",            gif: "gifs/lunges.svg",        reps: 10, unit: "per leg", cues: ["Front knee over ankle", "Switch legs"] },
+      { name: "Jump Squats",       gif: "gifs/jump-squats.svg",   reps: 10, cues: ["Squat, then jump", "Land soft"] },
+      { name: "Wall Sit",          gif: "gifs/wall-sit.svg",      seconds: 30, cues: ["Back flat on the wall", "Knees at 90°"] },
+      { name: "Glute Bridges",     gif: "gifs/glute-bridges.svg", reps: 10, cues: ["Lie on your back", "Push hips up, squeeze"] }
+    ]
+  },
+  {
+    name: "Core and Arms",
+    group: "Do at home workouts",
+    equipment: [],
+    mode: "reps",
+    note: "Bat speed and throwing.",
+    rounds: 3,
+    roundRest: 60,
+    exercises: [
+      { name: "Plank",           gif: "gifs/plank.svg",       seconds: 30, cues: ["Knees down is fine", "Straight line, tight belly"] },
+      { name: "Push-Ups",        gif: "gifs/push-ups.svg",    reps: 10, cues: ["Knees or against a counter is fine"] },
+      { name: "Dead Bugs",       gif: "gifs/dead-bugs.svg",   reps: 10, unit: "per side", cues: ["Lie on your back", "Reach opposite arm and leg out"] },
+      { name: "Side Plank",      gif: "gifs/side-plank.svg",  seconds: 20, perSide: true, cues: ["Hips up", "Switch sides at the beep"] },
+      { name: "Superman Holds",  gif: "gifs/superman.svg",    reps: 10, cues: ["Lie on your stomach", "Lift arms and legs, hold 2 seconds"] }
+    ]
+  },
+  {
+    name: "Quick Feet and Conditioning",
+    group: "Do at home workouts",
+    equipment: [],
+    work: 30,           // 30 seconds of work
+    rest: 30,           // 30 seconds of rest
+    roundRest: 30,      // 30 seconds between rounds too
+    rounds: 4,          // 4 rounds
+    exercises: [
+      { name: "High Knees",         gif: "gifs/high-knees.svg",        cues: ["Knees to hip height", "Pump your arms"] },
+      { name: "Burpees",            gif: "gifs/burpees.svg",           cues: ["Step-back version is fine", "Steady pace"] },
+      { name: "Skater Hops",        gif: "gifs/skater-hops.svg",       cues: ["Hop side to side", "Land on one foot, stay low"] },
+      { name: "Mountain Climbers",  gif: "gifs/mountain-climbers.svg", cues: ["Hips low", "Drive knees to chest"] },
+      { name: "Fast Feet",          gif: "gifs/fast-feet.svg",         cues: ["Quick tiny steps in place", "Ready position, stay low"] }
     ]
   }
 ];
