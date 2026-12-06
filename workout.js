@@ -14,6 +14,7 @@
 //  seconds   = a timed hold, like a wall sit (add perSide: true for both sides)
 //  group     = which section of the menu it shows up in
 //  equipment = what she needs (leave [] for "No equipment")
+//  finish    = (optional) message on the "Great work" screen
 //
 //  Tip: copy a whole { ... } block, paste it, and change the words.
 //  Keep the commas between blocks!
@@ -70,7 +71,7 @@ const WORKOUTS = [
       { name: "Goblet Squats",            gif: "gifs/goblet-squats.svg",        cues: ["Own light kettlebell (8–15 lbs)", "Sit back, chest up"] },
       { name: "Coach Em's Push-Ups",      gif: "gifs/hand-release-push-ups.svg", cues: ["Hand-release push-ups", "Chest to the floor, lift hands, push up", "Good form beats more reps"] },
       { name: "Rotational Med Ball Toss", gif: "gifs/med-ball-toss.svg",        cues: ["Stand sideways, toss like a swing", "Switch sides halfway"] },
-      { name: "Burpees",                  gif: "gifs/burpees.svg",              cues: ["Step back instead of jumping if needed", "Keep a steady pace"] },
+      { name: "Burpees",                  gif: "gifs/burpees.svg",              cues: ["Chest to the ground every rep", "Step back instead of jumping if needed", "Keep a steady pace"] },
       { name: "Kettlebell Deadlifts",     gif: "gifs/kettlebell-deadlifts.svg", cues: ["Flat back, push hips back", "Stand tall"] },
       { name: "Med Ball Slams",           gif: "gifs/med-ball-slams.svg",       cues: ["Lift overhead, slam to the ground", "Both girls face the same direction"] }
     ]
@@ -116,7 +117,8 @@ const WORKOUTS = [
     group: "Do at home workouts",
     equipment: [],
     mode: "reps",       // "reps" = tap Next after each move; holds and rest use the timer
-    note: "Power for hitting and running.",
+    note: "Power for hitting and running. Done with 3 rounds and still have energy? Do the whole workout again!",
+    finish: "Still have energy? Tap Again and do the whole workout one more time!",
     rounds: 3,          // 3 rounds
     roundRest: 60,      // rest 1 minute between rounds
     exercises: [
@@ -132,7 +134,8 @@ const WORKOUTS = [
     group: "Do at home workouts",
     equipment: [],
     mode: "reps",
-    note: "Bat speed and throwing.",
+    note: "Bat speed and throwing. Done with 3 rounds and still have energy? Do the whole workout again!",
+    finish: "Still have energy? Tap Again and do the whole workout one more time!",
     rounds: 3,
     roundRest: 60,
     exercises: [
@@ -147,13 +150,15 @@ const WORKOUTS = [
     name: "Quick Feet and Conditioning",
     group: "Do at home workouts",
     equipment: [],
+    note: "Done with 4 rounds and still have energy? Do the whole workout again!",
+    finish: "Still have energy? Tap Again and do the whole workout one more time!",
     work: 30,           // 30 seconds of work
     rest: 30,           // 30 seconds of rest
     roundRest: 30,      // 30 seconds between rounds too
     rounds: 4,          // 4 rounds
     exercises: [
       { name: "High Knees",         gif: "gifs/high-knees.svg",        cues: ["Knees to hip height", "Pump your arms"] },
-      { name: "Burpees",            gif: "gifs/burpees.svg",           cues: ["Step-back version is fine", "Steady pace"] },
+      { name: "Burpees",            gif: "gifs/burpees.svg",           cues: ["Chest to the ground every rep", "Step-back version is fine"] },
       { name: "Skater Hops",        gif: "gifs/skater-hops.svg",       cues: ["Hop side to side", "Land on one foot, stay low"] },
       { name: "Mountain Climbers",  gif: "gifs/mountain-climbers.svg", cues: ["Hips low", "Drive knees to chest"] },
       { name: "Fast Feet",          gif: "gifs/fast-feet.svg",         cues: ["Quick tiny steps in place", "Ready position, stay low"] }

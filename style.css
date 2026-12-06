@@ -158,6 +158,7 @@ button:focus-visible, select:focus-visible { outline: 3px solid var(--chalk); ou
 .settings .note { display: block; margin-top: 6px; color: var(--work); font-weight: 600; font-size: 16px; }
 .next .turns { display: block; color: var(--chalk); font-family: var(--display); font-size: 26px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
 .ex-name.long { font-size: clamp(32px, 4vw, 48px); }
+.next .finish { display: block; color: var(--work); font-size: 18px; line-height: 1.3; }
 .why { color: var(--work); font-weight: 600; font-size: 16px; }
 .cues li.why { border-color: var(--work); }
 

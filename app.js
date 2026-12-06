@@ -157,7 +157,7 @@ function render() {
     els.exName.textContent = "Great work, team!";
     els.time.textContent = "✓";
     els.bar.style.strokeDashoffset = 0;
-    els.next.innerHTML = "Get some water and stretch.";
+    els.next.innerHTML = workout.finish ? `<b class="finish">${workout.finish}</b>` : "Get some water and stretch.";
     els.cues.innerHTML = "";
     els.start.textContent = "Again";
     markList(-1, true);
