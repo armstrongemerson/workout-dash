@@ -125,7 +125,7 @@ function showMenu() {
   stopTicker(); running = false; releaseWake();
   els.app.classList.add("show-menu");
   els.menu.hidden = false;
-  document.title = "Circuit Coach";
+  document.title = "Streator Sparks Workout Dash";
   window.scrollTo(0, 0);
 }
 
@@ -134,7 +134,7 @@ function route() {
   if (i < 0) return showMenu();
   els.app.classList.remove("show-menu");
   els.menu.hidden = true;
-  document.title = `${WORKOUTS[i].name} · Circuit Coach`;
+  document.title = `${WORKOUTS[i].name} · Streator Sparks Workout Dash`;
   loadWorkout(i);
   window.scrollTo(0, 0);
 }
