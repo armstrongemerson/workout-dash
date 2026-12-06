@@ -71,7 +71,7 @@ const WORKOUTS = [
       { name: "Goblet Squats",            gif: "gifs/goblet-squats.svg",        cues: ["Own light kettlebell (8–15 lbs)", "Sit back, chest up"] },
       { name: "Coach Em's Push-Ups",      gif: "gifs/hand-release-push-ups.svg", cues: ["Hand-release push-ups", "Chest to the floor, lift hands, push up", "Good form beats more reps"] },
       { name: "Rotational Med Ball Toss", gif: "gifs/med-ball-toss.svg",        cues: ["Stand sideways, toss like a swing", "Switch sides halfway"] },
-      { name: "Burpees",                  gif: "gifs/burpees.svg",              cues: ["Chest to the ground every rep", "Step back instead of jumping if needed", "Keep a steady pace"] },
+      { name: "Burpees",                  gif: "gifs/burpees.svg",              cues: ["Chest to the ground every rep", "Jump both feet back and forward together", "Keep a steady pace"] },
       { name: "Kettlebell Deadlifts",     gif: "gifs/kettlebell-deadlifts.svg", cues: ["Flat back, push hips back", "Stand tall"] },
       { name: "Med Ball Slams",           gif: "gifs/med-ball-slams.svg",       cues: ["Lift overhead, slam to the ground", "Both girls face the same direction"] }
     ]
@@ -158,7 +158,7 @@ const WORKOUTS = [
     rounds: 4,          // 4 rounds
     exercises: [
       { name: "High Knees",         gif: "gifs/high-knees.svg",        cues: ["Knees to hip height", "Pump your arms"] },
-      { name: "Burpees",            gif: "gifs/burpees.svg",           cues: ["Chest to the ground every rep", "Step-back version is fine"] },
+      { name: "Burpees",            gif: "gifs/burpees.svg",           cues: ["Chest to the ground every rep", "Jump both feet back and forward together"] },
       { name: "Skater Hops",        gif: "gifs/skater-hops.svg",       cues: ["Hop side to side", "Land on one foot, stay low"] },
       { name: "Mountain Climbers",  gif: "gifs/mountain-climbers.svg", cues: ["Hips low", "Drive knees to chest"] },
       { name: "Fast Feet",          gif: "gifs/fast-feet.svg",         cues: ["Quick tiny steps in place", "Ready position, stay low"] }
