@@ -68,7 +68,7 @@ const WORKOUTS = [
     rounds: 2,          // second round if time allows (tap Reset to stop early)
     exercises: [
       { name: "Goblet Squats",            gif: "gifs/goblet-squats.svg",        cues: ["Own light kettlebell (8–15 lbs)", "Sit back, chest up"] },
-      { name: "Push-Ups",                 gif: "gifs/push-ups.svg",             cues: ["Knees down is fine", "Good form beats more reps"] },
+      { name: "Coach Em's Push-Ups",      gif: "gifs/hand-release-push-ups.svg", cues: ["Hand-release push-ups", "Chest to the floor, lift hands, push up", "Good form beats more reps"] },
       { name: "Rotational Med Ball Toss", gif: "gifs/med-ball-toss.svg",        cues: ["Stand sideways, toss like a swing", "Switch sides halfway"] },
       { name: "Burpees",                  gif: "gifs/burpees.svg",              cues: ["Step back instead of jumping if needed", "Keep a steady pace"] },
       { name: "Kettlebell Deadlifts",     gif: "gifs/kettlebell-deadlifts.svg", cues: ["Flat back, push hips back", "Stand tall"] },
@@ -88,7 +88,7 @@ const WORKOUTS = [
       { name: "Jump Rope",             gif: "gifs/jump-rope.svg",            cues: ["Stay in place, steady rhythm", "No room? Do \"air rope\""] },
       { name: "Goblet Squats",         gif: "gifs/goblet-squats.svg",        cues: ["Bell at chest", "Sit back, chest up"] },
       { name: "Band Rows",             gif: "gifs/band-rows.svg",            cues: ["Stand on the band, flat back", "Pull handles to hips"], why: "Builds the back that protects throwing arms" },
-      { name: "Push-Ups",              gif: "gifs/push-ups.svg",             cues: ["Knees are fine", "Quality reps"] },
+      { name: "Coach Em's Push-Ups",   gif: "gifs/hand-release-push-ups.svg", cues: ["Hand-release push-ups", "Chest down, lift hands, push up"] },
       { name: "Kettlebell Deadlifts",  gif: "gifs/kettlebell-deadlifts.svg", cues: ["Push hips back, flat back", "Stand tall"], why: "Hip power for hitting and throwing" },
       { name: "Band Pull-Aparts",      gif: "gifs/band-pull-aparts.svg",     cues: ["Straight arms at chest height", "Squeeze shoulder blades"], why: "Arm care" }
     ]
@@ -105,7 +105,7 @@ const WORKOUTS = [
       { name: "Jumping Jacks",     gif: "gifs/jumping-jacks.svg",     cues: ["Arms all the way up", "Land soft"] },
       { name: "Squats",            gif: "gifs/squats.svg",            cues: ["Chest up", "Sit back like a chair"] },
       { name: "High Knees",        gif: "gifs/high-knees.svg",        cues: ["Knees to hip height", "Pump your arms"] },
-      { name: "Push-Ups",          gif: "gifs/push-ups.svg",          cues: ["Straight line head to heels", "Knees down is OK!"] },
+      { name: "Coach Em's Push-Ups", gif: "gifs/hand-release-push-ups.svg", cues: ["Hand-release push-ups", "Straight line head to heels"] },
       { name: "Lunges",            gif: "gifs/lunges.svg",            cues: ["Front knee over ankle", "Switch legs each rep"] },
       { name: "Mountain Climbers", gif: "gifs/mountain-climbers.svg", cues: ["Hips low", "Drive knees to chest"] }
     ]
@@ -137,7 +137,7 @@ const WORKOUTS = [
     roundRest: 60,
     exercises: [
       { name: "Plank",           gif: "gifs/plank.svg",       seconds: 30, cues: ["Knees down is fine", "Straight line, tight belly"] },
-      { name: "Push-Ups",        gif: "gifs/push-ups.svg",    reps: 10, cues: ["Knees or against a counter is fine"] },
+      { name: "Coach Em's Push-Ups", gif: "gifs/hand-release-push-ups.svg", reps: 10, cues: ["Hand-release push-ups", "Chest to the floor, lift hands, push up"] },
       { name: "Dead Bugs",       gif: "gifs/dead-bugs.svg",   reps: 10, unit: "per side", cues: ["Lie on your back", "Reach opposite arm and leg out"] },
       { name: "Side Plank",      gif: "gifs/side-plank.svg",  seconds: 20, perSide: true, cues: ["Hips up", "Switch sides at the beep"] },
       { name: "Superman Holds",  gif: "gifs/superman.svg",    reps: 10, cues: ["Lie on your stomach", "Lift arms and legs, hold 2 seconds"] }
