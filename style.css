@@ -104,7 +104,7 @@ body {
 .figure { display: grid; place-items: center; min-height: 0; }
 .figure img { width: 100%; max-width: 420px; max-height: 36vh; aspect-ratio: 1; object-fit: contain; }
 .cues { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 8px 0 0; padding: 0; list-style: none; }
-.cues li { border: 2px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 18px; }
+.cues li { border: 2px solid var(--line); border-radius: 999px; padding: 5px 12px; font-size: 16px; }
 
 .clock { display: grid; justify-items: center; align-content: center; gap: 8px; }
 .ring { width: min(34vw, 300px); aspect-ratio: 1; position: relative; }
@@ -127,13 +127,13 @@ body {
 }
 .list h2 { margin: 0 0 4px; font-family: var(--display); font-size: 20px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .settings { color: var(--muted); font-size: 15px; margin: 0 0 6px; }
-.list ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.list ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .list li {
-  display: grid; grid-template-columns: 48px 1fr auto; align-items: center; gap: 12px;
-  padding: 8px 12px 8px 8px; border-radius: 12px; border: 2px solid transparent; background: var(--floor);
+  display: grid; grid-template-columns: 40px 1fr auto; align-items: center; gap: 10px;
+  padding: 6px 12px 6px 6px; border-radius: 12px; border: 2px solid transparent; background: var(--floor);
 }
-.list li img { width: 48px; height: 48px; }
-.list li .n { font-family: var(--display); font-weight: 700; font-size: 22px; text-transform: uppercase; }
+.list li img { width: 40px; height: 40px; }
+.list li .n { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.1; text-transform: uppercase; }
 .list li .tick { font-size: 22px; color: var(--rest); visibility: hidden; }
 .list li.done { opacity: .55; }
 .list li.done .tick { visibility: visible; }
@@ -157,6 +157,7 @@ button:focus-visible, select:focus-visible { outline: 3px solid var(--chalk); ou
 
 .settings .note { display: block; margin-top: 6px; color: var(--work); font-weight: 600; font-size: 16px; }
 .next .turns { display: block; color: var(--chalk); font-family: var(--display); font-size: 26px; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; }
+.ex-name.long { font-size: clamp(32px, 4vw, 48px); }
 .why { color: var(--work); font-weight: 600; font-size: 16px; }
 .cues li.why { border-color: var(--work); }
 

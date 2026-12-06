@@ -152,6 +152,7 @@ function render() {
   const labels = { ready: "Get ready", work: "Work", rest: "Rest · up next", roundRest: `Water break · round ${step.round} next` };
   els.phaseLabel.textContent = labels[step.type];
   els.exName.textContent = ex.name;
+  els.exName.classList.toggle("long", ex.name.length > 16); // long names get a smaller title so they fit
   if (els.gif.getAttribute("src") !== ex.gif) { els.gif.src = ex.gif; els.gif.alt = `${ex.name} demo`; }
   els.cues.innerHTML = (ex.cues || []).map((c) => `<li>${c}</li>`).join("") + (ex.why ? `<li class="why">★ ${ex.why}</li>` : "");
 
@@ -174,6 +175,7 @@ function renderTurns(step, ex) {
   els.round.innerHTML = `<small>Drill</small>${step.ex + 1} / ${total}`;
   els.phaseLabel.textContent = workout.how || "Take turns";
   els.exName.textContent = ex.name;
+  els.exName.classList.toggle("long", ex.name.length > 16); // long names get a smaller title so they fit
   if (els.gif.getAttribute("src") !== ex.gif) { els.gif.src = ex.gif; els.gif.alt = `${ex.name} demo`; }
   els.cues.innerHTML = (ex.cues || []).map((c) => `<li>${c}</li>`).join("") + (ex.why ? `<li class="why">★ ${ex.why}</li>` : "");
   els.time.textContent = ex.turns;

@@ -18,21 +18,6 @@
 const WORKOUTS = [
   // ---------- Dec 4 practice ----------
   {
-    name: "Dec 4 · Pass 1: Ladder",
-    group: "Dec 4 practice",
-    equipment: ["Agility ladder", "Cone"],
-    mode: "turns",      // "turns" = no clock; tap "Next drill" when everyone's done
-    how: "Partners take turns",
-    note: "Quiet feet, eyes up. Clean feet beat fast feet. Jog back to the line after each turn.",
-    exercises: [
-      { name: "One Foot in Each Box",  gif: "gifs/ladder-quick-feet.svg",     turns: 2, cues: ["Go when your partner reaches the end"], why: "Quick first step" },
-      { name: "Two Feet in Each Box",  gif: "gifs/ladder-two-in.svg",         turns: 2, cues: ["Both feet in every box"], why: "Fast, light feet" },
-      { name: "Lateral Shuffle",       gif: "gifs/ladder-lateral-two-in.svg", turns: 2, turnsNote: "each direction", cues: ["Face sideways", "Go left, then right"], why: "Moving to ground balls" },
-      { name: "Icky Shuffle",          gif: "gifs/ladder-icky-shuffle.svg",   turns: 2, cues: ["In, in, out", "Switch sides every box"], why: "Footwork and rhythm" },
-      { name: "Ladder + Sprint",       gif: "gifs/ladder-sprint.svg",         turns: 2, cues: ["Run the ladder", "Sprint to the cone 5 yards past it"], why: "First step into a sprint, like running out a hit" }
-    ]
-  },
-  {
     name: "Strength Circuit",
     group: "Dec 4 practice",
     equipment: ["Kettlebell", "Med ball", "Partner"],
@@ -72,19 +57,18 @@ const WORKOUTS = [
   {
     name: "Speed Ladder",
     group: "Team workouts",
-    equipment: ["Agility ladder"],
-    // Everyone does the same drill: go through the ladder, jog back to the end of the line, repeat.
-    work: 30,           // 30 seconds of drills (fast feet need short bursts)
-    rest: 30,           // 30 seconds to recover and read the next drill
-    roundRest: 60,      // 1 minute water break between rounds
-    rounds: 3,          // about 12 minutes
+    equipment: ["Agility ladder", "Cone"],
+    mode: "turns",      // "turns" = no clock; tap "Next drill" when everyone's done
+    how: "Partners take turns",
+    note: "Quiet feet, eyes up. Clean feet beat fast feet. Jog back to the line after each turn.",
     exercises: [
-      { name: "Quick Feet",           gif: "gifs/ladder-quick-feet.svg",     cues: ["One foot in each box", "Light on your toes"], why: "Gold = left foot, blue = right foot" },
-      { name: "Two In",               gif: "gifs/ladder-two-in.svg",         cues: ["Both feet in every box", "Pump your arms"] },
-      { name: "Lateral Two In",       gif: "gifs/ladder-lateral-two-in.svg", cues: ["Face sideways", "Both feet in every box"], why: "First step to the ball on defense" },
-      { name: "Icky Shuffle",         gif: "gifs/ladder-icky-shuffle.svg",   cues: ["In, in, out", "Switch sides every box"] },
-      { name: "In & Outs",            gif: "gifs/ladder-in-outs.svg",        cues: ["Jump in together, jump out wide", "Quiet landings"] },
-      { name: "Lateral In-In-Out-Out",gif: "gifs/ladder-lateral-in-out.svg", cues: ["Stand beside the ladder", "In, in, back, back"], why: "Quick feet for fielding and base running" }
+      { name: "One Foot in Each Box",  gif: "gifs/ladder-quick-feet.svg",     turns: 2, cues: ["Go when your partner reaches the end"], why: "Quick first step" },
+      { name: "Two Feet in Each Box",  gif: "gifs/ladder-two-in.svg",         turns: 2, cues: ["Both feet in every box", "Pump your arms"], why: "Fast, light feet" },
+      { name: "Lateral Shuffle",       gif: "gifs/ladder-lateral-two-in.svg", turns: 2, turnsNote: "each direction", cues: ["Face sideways", "Go left, then right"], why: "Moving to ground balls" },
+      { name: "Icky Shuffle",          gif: "gifs/ladder-icky-shuffle.svg",   turns: 2, cues: ["In, in, out", "Switch sides every box"], why: "Footwork and rhythm" },
+      { name: "In & Outs",             gif: "gifs/ladder-in-outs.svg",        turns: 2, cues: ["Jump in together, jump out wide", "Quiet landings"] },
+      { name: "Lateral In-In-Out-Out", gif: "gifs/ladder-lateral-in-out.svg", turns: 2, cues: ["Stand beside the ladder", "In, in, back, back"], why: "Quick feet for fielding and base running" },
+      { name: "Ladder + Sprint",       gif: "gifs/ladder-sprint.svg",         turns: 2, cues: ["Run the ladder", "Sprint to the cone 5 yards past it"], why: "First step into a sprint, like running out a hit" }
     ]
   },
   {
