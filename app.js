@@ -306,21 +306,45 @@ function start() {
 function pause() { running = false; stopTicker(); remainingMs = Math.max(0, endsAt - Date.now()); render(); }
 function stopTicker() { clearInterval(ticker); ticker = null; }
 
-// ---------- sound (iPad only plays sound after a tap, so we unlock on Start) ----------
+// ---------- sound ----------
+// iPhones and iPads only allow sound after someone taps the screen, so every tap "unlocks" it.
+// They also put sound to sleep when the screen locks or you switch apps, so we wake it back up.
+
+// Play beeps even when the iPhone's ring/silent switch is on silent (newer iPhones and iPads).
+try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+
 function unlockAudio() {
-  try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) { audio = null; }
+  try {
+    if (!audio) {
+      audio = new (window.AudioContext || window.webkitAudioContext)();
+      // A tiny silent sound inside the tap fully unlocks sound on older iPhones
+      const src = audio.createBufferSource();
+      src.buffer = audio.createBuffer(1, 1, 22050);
+      src.connect(audio.destination);
+      src.start(0);
+    }
+    if (audio.state !== "running") audio.resume();
+  } catch (e) { audio = null; }
 }
+
 function beep(freq, seconds) {
   if (!soundOn || !audio) return;
   try {
+    if (audio.state !== "running") audio.resume();   // wake up sound if it fell asleep
+    const t = audio.currentTime;
     const o = audio.createOscillator(), g = audio.createGain();
     o.frequency.value = freq; o.type = "square";
-    g.gain.setValueAtTime(0.15, audio.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + seconds);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.35, t + 0.01);  // louder, for a noisy gym
+    g.gain.exponentialRampToValueAtTime(0.0001, t + seconds);
     o.connect(g).connect(audio.destination);
-    o.start(); o.stop(audio.currentTime + seconds);
+    o.start(t); o.stop(t + seconds + 0.05);
   } catch (e) { /* no sound available */ }
 }
+
+// Unlock sound on ANY tap (a workout card, Start, Next, the Sound button...)
+["pointerdown", "touchend", "click", "keydown"].forEach((evt) =>
+  document.addEventListener(evt, unlockAudio, { capture: true, passive: true }));
 
 // ---------- keep the iPad screen on while the timer runs ----------
 async function keepAwake() {
@@ -328,7 +352,11 @@ async function keepAwake() {
   catch (e) { wakeLock = null; }
 }
 function releaseWake() { try { wakeLock?.release(); } catch (e) {} wakeLock = null; }
-document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible" && running) keepAwake(); });
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible") return;
+  if (audio && audio.state !== "running") audio.resume();   // wake sound back up after a lock screen
+  if (running) keepAwake();
+});
 
 // ---------- buttons ----------
 // In reps mode, tapping Next on the last move of a round starts the rest timer by itself
@@ -356,6 +384,7 @@ els.sound.addEventListener("click", () => {
   soundOn = !soundOn;
   els.sound.textContent = soundOn ? "Sound on" : "Sound off";
   els.sound.setAttribute("aria-pressed", String(soundOn));
+  if (soundOn) { unlockAudio(); beep(880, 0.25); }   // test beep so you know it works
 });
 els.menuBtn.addEventListener("click", () => { location.hash = "workouts"; });
 window.addEventListener("hashchange", route);
