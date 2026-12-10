@@ -163,9 +163,9 @@ const WORKOUTS = [
     rounds: 3,
     roundRest: 60,
     exercises: [
-      { name: "Arm Circles",         gif: "gifs/arm-circles.svg",           reps: 20, unit: "each way", cues: ["Arms straight out to the sides", "Small circles forward, then back"] },
       { name: "Inchworms",           gif: "gifs/inchworms.svg",             reps: 6, cues: ["Bend over, walk hands out to a plank", "Walk hands back, stand up"] },
       { name: "Coach Em's Push-Ups", gif: "gifs/hand-release-push-ups.svg", reps: 12, cues: ["Hand-release push-ups", "Chest to the floor, lift hands, push up"] },
+      { name: "Pike Push-Ups",       gif: "gifs/pike-push-ups.svg",         reps: 8, cues: ["Hips high, body like an upside-down V", "Lower your head toward the floor, push up"], why: "Shoulder strength for overhead throws" },
       { name: "Chair Dips",          gif: "gifs/chair-dips.svg",            reps: 12, cues: ["Hands on the edge of a sturdy chair", "Bend elbows straight back, push up"] },
       { name: "Shoulder Taps",       gif: "gifs/plank-shoulder-taps.svg",   reps: 12, unit: "per side", cues: ["High plank, feet wide", "Tap the other shoulder, hips still"] },
       { name: "Plank Up-Downs",      gif: "gifs/plank-up-downs.svg",        reps: 10, cues: ["Elbows down, then hands up", "Keep hips from rocking"] },
