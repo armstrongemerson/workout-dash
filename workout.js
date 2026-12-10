@@ -18,8 +18,7 @@
 //
 //  mode: "cards" = Card Deck Challenge game:
 //  minutes   = how long the game lasts
-//  suit      = which card suit does this exercise (hearts, diamonds, clubs, spades, joker)
-//  The card number = the reps (J Q K = 10, Ace = 11). Jokers use their own reps.
+//  Each exercise is one card. Give it reps (or seconds). free: true = a free pass card.
 //
 //  Tip: copy a whole { ... } block, paste it, and change the words.
 //  Keep the commas between blocks!
@@ -199,13 +198,28 @@ const WORKOUTS = [
     equipment: [],
     mode: "cards",
     minutes: 10,        // 10-minute game
-    note: "Flip a card, do that many reps. J Q K = 10 · Ace = 11 · Joker = 10 burpees! How many cards can you get through?",
+    note: "Tap to flip a card, do what it says, then flip the next one. How many cards can you get through?",
     exercises: [
-      { suit: "hearts",   name: "Squats",              gif: "gifs/squats.svg",                cues: ["Chest up", "Sit back like a chair"] },
-      { suit: "diamonds", name: "Coach Em's Push-Ups", gif: "gifs/hand-release-push-ups.svg", cues: ["Hand-release push-ups", "Chest to the floor, lift hands, push up"] },
-      { suit: "clubs",    name: "Lunges",              gif: "gifs/lunges.svg",                unit: "per leg", cues: ["Front knee over ankle", "Switch legs"] },
-      { suit: "spades",   name: "Bicycle Crunches",    gif: "gifs/bicycle-crunches.svg",      unit: "per side", cues: ["Elbow to the opposite knee", "Slow and controlled"] },
-      { suit: "joker",    name: "Burpees",             gif: "gifs/burpees.svg",               reps: 10, cues: ["Chest to the ground every rep", "Jump both feet back and forward together"] }
+      { name: "Squats",              gif: "gifs/squats.svg",                reps: 15, cues: ["Chest up", "Sit back like a chair"] },
+      { name: "Coach Em's Push-Ups", gif: "gifs/hand-release-push-ups.svg", reps: 10, cues: ["Hand-release push-ups", "Chest to the floor, lift hands, push up"] },
+      { name: "Lunges",              gif: "gifs/lunges.svg",                reps: 10, unit: "per leg", cues: ["Front knee over ankle", "Switch legs"] },
+      { name: "Burpees",             gif: "gifs/burpees.svg",               reps: 8,  cues: ["Chest to the ground every rep", "Jump both feet back and forward together"] },
+      { name: "Jump Squats",         gif: "gifs/jump-squats.svg",           reps: 10, cues: ["Squat, then jump", "Land soft"] },
+      { name: "Mountain Climbers",   gif: "gifs/mountain-climbers.svg",     reps: 20, unit: "per leg", cues: ["Hips low", "Drive knees to chest, fast"] },
+      { name: "Plank",               gif: "gifs/plank.svg",                 seconds: 45, cues: ["Straight line, tight belly", "Count it out loud"] },
+      { name: "Bicycle Crunches",    gif: "gifs/bicycle-crunches.svg",      reps: 15, unit: "per side", cues: ["Elbow to the opposite knee", "Slow and controlled"] },
+      { name: "Russian Twists",      gif: "gifs/russian-twists.svg",        reps: 15, unit: "per side", cues: ["Lean back, feet up if you can", "Turn your shoulders"] },
+      { name: "Shoulder Taps",       gif: "gifs/plank-shoulder-taps.svg",   reps: 12, unit: "per side", cues: ["High plank, feet wide", "Hips still"] },
+      { name: "Glute Bridges",       gif: "gifs/glute-bridges.svg",         reps: 15, cues: ["Push hips up", "Squeeze at the top"] },
+      { name: "Skater Hops",         gif: "gifs/skater-hops.svg",           reps: 10, unit: "per side", cues: ["Hop side to side", "Land on one foot, stay low"] },
+      { name: "Superman Holds",      gif: "gifs/superman.svg",              reps: 12, cues: ["Lift arms and legs", "Hold 2 seconds each"] },
+      { name: "Plank Up-Downs",      gif: "gifs/plank-up-downs.svg",        reps: 10, cues: ["Elbows down, then hands up", "Keep hips from rocking"] },
+      { name: "Wall Sit",            gif: "gifs/wall-sit.svg",              seconds: 45, cues: ["Back flat on the wall", "Knees at 90°"] },
+      { name: "High Knees",          gif: "gifs/high-knees.svg",            reps: 30, cues: ["Knees to hip height", "Pump your arms"] },
+      { name: "Inchworms",           gif: "gifs/inchworms.svg",             reps: 6,  cues: ["Walk hands out to a plank", "Walk back, stand up"] },
+      { name: "Leg Raises",          gif: "gifs/leg-raises.svg",            reps: 12, cues: ["Legs straight, lower slowly", "Low back stays down"] },
+      { name: "Jumping Jacks",       gif: "gifs/jumping-jacks.svg",         reps: 30, cues: ["Arms all the way up", "Land soft"] },
+      { name: "Free Pass!",          gif: "gifs/card-deck.svg",             free: true, cues: ["Grab some water", "Then flip the next card"] }
     ]
   }
 ];

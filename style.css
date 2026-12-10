@@ -197,12 +197,11 @@ button:focus-visible, select:focus-visible { outline: 3px solid var(--chalk); ou
   box-shadow: 0 6px 16px rgba(0,0,0,.35);
   animation: card-flip .35s ease-out;
 }
-.playcard .r { font-size: 48px; }
-.playcard .s { font-size: 40px; }
-.playcard.red { color: #D7263D; }
+button.playcard { padding: 0; min-width: 0; min-height: 0; cursor: pointer; text-transform: none; letter-spacing: 0; }
+.playcard .r { font-size: 52px; }
+.playcard .s { font-size: 18px; letter-spacing: .08em; }
 .playcard.joker { background: var(--work); }
-.playcard.joker .r { font-size: 52px; }
-.playcard.joker .s { font-size: 20px; letter-spacing: .06em; }
+.figure img.tappable { cursor: pointer; }
 @keyframes card-flip { from { transform: rotateY(90deg) scale(.9); } to { transform: none; } }
 button:disabled { opacity: .4; }
 
@@ -243,10 +242,8 @@ button:disabled { opacity: .4; }
   .time { font-size: 56px; }
   .time.clocktext { font-size: 38px; }
   .playcard { width: 68px; height: 94px; border-radius: 10px; margin: 0 0 6px; }
-  .playcard .r { font-size: 36px; }
-  .playcard .s { font-size: 30px; }
-  .playcard.joker .r { font-size: 38px; }
-  .playcard.joker .s { font-size: 15px; }
+  .playcard .r { font-size: 38px; }
+  .playcard .s { font-size: 14px; }
   .next { max-width: 150px; text-align: left; font-size: 15px; }
   .figure img { max-height: 28vh; }
   /* Buttons stay pinned to the bottom of a phone screen, so the timer never scrolls away from Pause */
