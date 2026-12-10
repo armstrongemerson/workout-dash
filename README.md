@@ -33,7 +33,7 @@ Send the athletes this link. It opens on the workout menu:
 Every workout also has its own link, so you can text the exact workout for home:
 - Speed Ladder: `https://armstrongemerson.github.io/workout-dash/#w-speed-ladder`
 - Cone Agility: `https://armstrongemerson.github.io/workout-dash/#w-cone-agility`
-- Home workouts: `#w-strong-legs`, `#w-core-and-arms`, `#w-quick-feet-and-conditioning` (add to the end of the link above)
+- Home workouts: `#w-strong-legs`, `#w-core-workout`, `#w-arm-workout`, `#w-quick-feet-and-conditioning` (add to the end of the link above)
 
 (Tip: open a workout, then copy the link from Safari's address bar.)
 

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" stroke="#F2F5FA" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="12" y="4" width="76" height="92" rx="8" fill="#2C3E78" stroke="none" opacity="0.6"/>
+<circle cx="50" cy="22" r="7" fill="#F2F5FA" stroke="none"/>
+<path d="M50 30 L50 64"/>
+<path d="M50 64 L44 92 M50 64 L56 92"/>
+<path d="M50 34 L40 23 L30 12"><animate attributeName="d" dur="3.6s" repeatCount="indefinite" keyTimes="0;0.22;0.33;0.55;0.66;0.88;1" values="M50 34 L40 23 L30 12;M50 34 L40 23 L30 12;M50 34 L37 34 L22 34;M50 34 L37 34 L22 34;M50 34 L38 44 L30 30;M50 34 L38 44 L30 30;M50 34 L40 23 L30 12"/></path>
+<path d="M50 34 L60 23 L70 12"><animate attributeName="d" dur="3.6s" repeatCount="indefinite" keyTimes="0;0.22;0.33;0.55;0.66;0.88;1" values="M50 34 L60 23 L70 12;M50 34 L60 23 L70 12;M50 34 L63 34 L78 34;M50 34 L63 34 L78 34;M50 34 L62 44 L70 30;M50 34 L62 44 L70 30;M50 34 L60 23 L70 12"/></path>
+<g font-family="Arial, sans-serif" font-weight="800" font-size="16" fill="#FDB515" stroke="none" text-anchor="middle">
+<text x="80" y="84" opacity="1"><animate attributeName="opacity" dur="3.6s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.275;0.94" values="1;0;1"/>Y</text>
+<text x="80" y="84" opacity="0"><animate attributeName="opacity" dur="3.6s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.275;0.605" values="0;1;0"/>T</text>
+<text x="80" y="84" opacity="0"><animate attributeName="opacity" dur="3.6s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.605;0.94" values="0;1;0"/>W</text>
+</g>
+</svg>
