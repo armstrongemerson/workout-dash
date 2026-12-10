@@ -16,6 +16,11 @@
 //  equipment = what she needs (leave [] for "No equipment")
 //  finish    = (optional) message on the "Great work" screen
 //
+//  mode: "cards" = Card Deck Challenge game:
+//  minutes   = how long the game lasts
+//  suit      = which card suit does this exercise (hearts, diamonds, clubs, spades, joker)
+//  The card number = the reps (J Q K = 10, Ace = 11). Jokers use their own reps.
+//
 //  Tip: copy a whole { ... } block, paste it, and change the words.
 //  Keep the commas between blocks!
 // =============================================================
@@ -185,6 +190,22 @@ const WORKOUTS = [
       { name: "Skater Hops",        gif: "gifs/skater-hops.svg",       cues: ["Hop side to side", "Land on one foot, stay low"] },
       { name: "Mountain Climbers",  gif: "gifs/mountain-climbers.svg", cues: ["Hips low", "Drive knees to chest"] },
       { name: "Fast Feet",          gif: "gifs/fast-feet.svg",         cues: ["Quick tiny steps in place", "Ready position, stay low"] }
+    ]
+  },
+  // ---------- Workout games ----------
+  {
+    name: "Card Deck Challenge",
+    group: "Workout games",
+    equipment: [],
+    mode: "cards",
+    minutes: 10,        // 10-minute game
+    note: "Flip a card, do that many reps. J Q K = 10 · Ace = 11 · Joker = 10 burpees! How many cards can you get through?",
+    exercises: [
+      { suit: "hearts",   name: "Squats",              gif: "gifs/squats.svg",                cues: ["Chest up", "Sit back like a chair"] },
+      { suit: "diamonds", name: "Coach Em's Push-Ups", gif: "gifs/hand-release-push-ups.svg", cues: ["Hand-release push-ups", "Chest to the floor, lift hands, push up"] },
+      { suit: "clubs",    name: "Lunges",              gif: "gifs/lunges.svg",                unit: "per leg", cues: ["Front knee over ankle", "Switch legs"] },
+      { suit: "spades",   name: "Bicycle Crunches",    gif: "gifs/bicycle-crunches.svg",      unit: "per side", cues: ["Elbow to the opposite knee", "Slow and controlled"] },
+      { suit: "joker",    name: "Burpees",             gif: "gifs/burpees.svg",               reps: 10, cues: ["Chest to the ground every rep", "Jump both feet back and forward together"] }
     ]
   }
 ];

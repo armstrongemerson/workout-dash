@@ -15,7 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap">
-<link rel="stylesheet" href="style.css">
+<!-- Always load the newest version of the app (so nobody gets stuck on an old copy) -->
+<script>document.write('<link rel="stylesheet" href="style.css?v=' + Date.now() + '">');</script>
 </head>
 <body>
 <div class="app">
@@ -68,7 +69,9 @@
     <button id="soundBtn" type="button" aria-pressed="true">Sound on</button>
   </footer>
 </div>
-<script src="workout.js"></script>
-<script src="app.js"></script>
+<script>
+  // Always load the newest workouts and app (adds a fresh number so Safari can't use an old saved copy)
+  ["workout.js", "app.js"].forEach(function (f) { document.write('<script src="' + f + '?v=' + Date.now() + '"><\/script>'); });
+</script>
 </body>
 </html>

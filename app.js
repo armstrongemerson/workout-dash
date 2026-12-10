@@ -22,6 +22,10 @@ let soundOn = true, audio, wakeLock;
 
 // ---------- build the list of steps (get ready, work, rest, ...) ----------
 function buildSteps(w) {
+  if (w.mode === "cards") {
+    // Card game: one long game clock, then done
+    return [{ type: "cards", dur: w.minutes * 60, ex: 0, round: 1 }, { type: "done", dur: 0, ex: 0, round: 1 }];
+  }
   if (w.mode === "turns") {
     // Turns mode: no clock. One step per drill; the coach taps "Next drill".
     return [...w.exercises.map((_, i) => ({ type: "turn", dur: 0, ex: i, round: 1 })), { type: "done", dur: 0, ex: 0, round: 1 }];
@@ -64,7 +68,14 @@ function loadWorkout(i) {
   remainingMs = steps[0].dur * 1000;
   const mins = totalMinutes(workout);
   const isTurns = workout.mode === "turns";
-  const summary = isTurns
+  const isCards = workout.mode === "cards";
+  if (isCards) card = { deck: newDeck(workout), i: -1, tally: workout.exercises.map(() => 0), key: null, saved: false };
+  els.time.classList.toggle("clocktext", isCards);
+  els.skip.textContent = isCards ? "Pause" : "Skip";
+  els.skip.disabled = false;
+  const summary = isCards
+    ? `${workout.minutes}-minute game · flip a card, do the reps`
+    : isTurns
     ? `${workout.exercises.length} drills · tap Next drill when everyone's done`
     : workout.mode === "reps"
     ? `${workout.rounds} rounds · ${workout.roundRest}s rest between rounds · tap Next after each move`
@@ -72,7 +83,7 @@ function loadWorkout(i) {
   els.settings.innerHTML = summary + (workout.note ? `<span class="note">${workout.note}</span>` : "");
   els.skip.hidden = isTurns;
   els.list.innerHTML = workout.exercises.map((e, n) =>
-    `<li data-i="${n}"><img src="${e.gif}" alt=""><span class="n">${e.name}</span><span class="tick" aria-hidden="true">✓</span></li>`
+    `<li data-i="${n}"><img src="${e.gif}" alt=""><span class="n">${e.suit ? SUITS[e.suit].sym + " " : ""}${e.name}</span><span class="tick" aria-hidden="true">✓</span></li>`
   ).join("");
 
   // Station mode: show every station at once
@@ -93,7 +104,7 @@ function totalMinutes(w) { return Math.round(buildSteps(w).reduce((t, s) => t + 
 // ---------- workout menu (big cards instead of a dropdown) ----------
 // Each workout gets its own link, like #w-speed-ladder, so you can text it to the team.
 const slug = (w) => "w-" + w.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const TYPE = { stations: "Stations", turns: "Take turns", reps: "Reps" };
+const TYPE = { stations: "Stations", turns: "Take turns", reps: "Reps", cards: "Game" };
 
 function buildMenu() {
   const groups = [];
@@ -106,7 +117,8 @@ function buildMenu() {
   els.menuGroups.innerHTML = groups.map((g) => `
     <h3 class="menu-group">${g.name}</h3>
     <div class="cards">${g.items.map(({ w }) => {
-      const length = w.mode === "turns" ? `${w.exercises.length} drills`
+      const length = w.mode === "cards" ? `${w.minutes} min`
+        : w.mode === "turns" ? `${w.exercises.length} drills`
         : w.mode === "reps" ? `${w.rounds} rounds · ${w.exercises.length} moves`
         : `about ${totalMinutes(w)} min`;
       const gear = (w.equipment || []).length
@@ -143,7 +155,7 @@ function route() {
 function render() {
   const step = steps[stepIndex];
   const ex = workout.exercises[step.ex];
-  const colors = { rep: "--work", hold: "--work", turn: "--work", ready: "--ready", work: "--work", rest: "--rest", roundRest: "--rest", done: "--rest" };
+  const colors = { cards: "--work", rep: "--work", hold: "--work", turn: "--work", ready: "--ready", work: "--work", rest: "--rest", roundRest: "--rest", done: "--rest" };
   document.documentElement.style.setProperty("--phase", `var(${colors[step.type]})`);
 
   els.round.innerHTML = workout.mode === "turns"
@@ -152,6 +164,7 @@ function render() {
   els.start.textContent = running ? "Pause" : (stepIndex === 0 && remainingMs === step.dur * 1000 ? "Start" : "Go");
   els.start.classList.toggle("pause", running);
 
+  if (step.type === "done" && workout.mode === "cards") { renderCardsDone(); return; }
   if (step.type === "done") {
     els.phaseLabel.textContent = "Finished";
     els.exName.textContent = "Great work, team!";
@@ -164,6 +177,7 @@ function render() {
     return;
   }
 
+  if (workout.mode === "cards") { renderCards(step); return; }
   if (workout.mode === "stations") { renderStations(step); return; }
   if (workout.mode === "turns") { renderTurns(step, ex); return; }
   if (workout.mode === "reps") { renderReps(step, ex); return; }
@@ -250,6 +264,101 @@ function renderStations(step) {
   els.next.innerHTML = step.type === "work"
     ? "Quality reps! When it beeps, rotate."
     : `Station ${total} goes to station 1.`;
+}
+
+// ---------- Card Deck Challenge ----------
+const SUITS = {
+  hearts:   { sym: "♥\uFE0E", label: "Hearts",   red: true },
+  diamonds: { sym: "♦\uFE0E", label: "Diamonds", red: true },
+  clubs:    { sym: "♣\uFE0E", label: "Clubs" },
+  spades:   { sym: "♠\uFE0E", label: "Spades" },
+  joker:    { sym: "★", label: "Joker!" }
+};
+const RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
+let card = null;
+
+function newDeck(w) {
+  const d = [];
+  w.exercises.forEach((e, ex) => {
+    if (e.suit === "joker") d.push({ r: "JOKER", ex }, { r: "JOKER", ex });
+    else RANKS.forEach((r) => d.push({ r, ex }));
+  });
+  for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; }  // shuffle
+  return d;
+}
+function cardReps(c) {
+  const e = workout.exercises[c.ex];
+  if (c.r === "JOKER") return e.reps || 10;
+  return c.r === "A" ? 11 : ["J", "Q", "K"].includes(c.r) ? 10 : Number(c.r);
+}
+const bestKey = () => "sparks-best-" + slug(workout);
+function getBest() { try { return Number(localStorage.getItem(bestKey())) || 0; } catch (e) { return 0; } }
+function setBest(n) { try { localStorage.setItem(bestKey(), String(n)); } catch (e) {} }
+const clock = (ms) => { const t = Math.ceil(ms / 1000); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; };
+
+function drawCard() {
+  card.i++;
+  if (card.i >= card.deck.length) { card.i = card.deck.length - 1; card.wholeDeck = true; nextStep(false); beep(880, 0.8); return; }
+  const c = card.deck[card.i];
+  card.tally[c.ex] += cardReps(c);
+  beep(1200, 0.06);
+  render();
+}
+
+function renderCards(step) {
+  const c = card.i >= 0 ? card.deck[card.i] : null;
+  const ex = c ? workout.exercises[c.ex] : null;
+  const suit = ex ? SUITS[ex.suit] : null;
+  els.round.innerHTML = `<small>Cards</small>${card.i + 1}`;
+  els.phaseLabel.textContent = suit ? `${suit.sym} ${suit.label}` : "Shuffle up";
+  const title = ex ? ex.name : "Ready to play?";
+  els.exName.textContent = title;
+  els.exName.classList.toggle("long", title.length > 16);
+  const gif = ex ? ex.gif : "gifs/card-deck.svg";
+  if (els.gif.getAttribute("src") !== gif) { els.gif.src = gif; els.gif.alt = ex ? `${ex.name} demo` : "Deck of cards"; }
+  els.cues.innerHTML = ex
+    ? (ex.cues || []).map((t) => `<li>${t}</li>`).join("")
+    : `<li>Tap Start to flip your first card</li><li>Do the reps, then tap Next card</li>`;
+  els.time.textContent = clock(remainingMs);
+  els.bar.style.strokeDashoffset = RING * (1 - remainingMs / (step.dur * 1000));
+
+  // Only redraw the card when it changes, so the flip animation plays once
+  const key = card.i;
+  if (card.key !== key) {
+    card.key = key;
+    const best = getBest();
+    els.next.innerHTML = c
+      ? `<span class="playcard${suit.red ? " red" : ""}${c.r === "JOKER" ? " joker" : ""}"><span class="r">${c.r === "JOKER" ? "★" : c.r}</span><span class="s">${c.r === "JOKER" ? "JOKER" : suit.sym}</span></span>` +
+        `<b class="turns">${cardReps(c)} ${ex.unit ? "reps " + ex.unit : "reps"}</b>`
+      : `<b class="turns">${workout.minutes} minutes</b>How many cards can you get through?` +
+        (best ? `<br>Your best: <b>${best} cards</b>` : "");
+  }
+  els.start.textContent = running ? "Next card" : card.i < 0 ? "Start" : "Go";
+  els.start.classList.remove("pause");
+  els.skip.textContent = "Pause";
+  els.skip.disabled = !running;
+  markList(ex ? c.ex : -1, false);
+}
+
+function renderCardsDone() {
+  const n = card.i + 1;
+  const best = getBest();
+  const newBest = !card.saved && n > best;
+  if (!card.saved) { card.saved = true; card.newBest = newBest; if (newBest) setBest(n); }
+  els.phaseLabel.textContent = card.wholeDeck ? "Whole deck!" : "Time!";
+  els.exName.textContent = `${n} cards!`;
+  els.exName.classList.remove("long");
+  els.time.classList.remove("clocktext");
+  els.time.textContent = "✓";
+  els.bar.style.strokeDashoffset = 0;
+  els.cues.innerHTML = workout.exercises.map((e, i) => card.tally[i] ? `<li>${SUITS[e.suit].sym} ${card.tally[i]} ${e.name}</li>` : "").join("");
+  els.next.innerHTML = card.newBest ? `<b class="finish">New personal best! 🎉</b>`
+    : `<b class="finish">Your best: ${Math.max(best, n)} cards. Beat it next time!</b>`;
+  els.start.textContent = "Again";
+  els.start.classList.remove("pause");
+  els.skip.disabled = true;
+  els.round.innerHTML = `<small>Cards</small>${n}`;
+  markList(-1, true);
 }
 
 function markList(current, allDone, step) {
@@ -363,6 +472,14 @@ document.addEventListener("visibilitychange", () => {
 function autoStartRest() { if (workout.mode === "reps" && steps[stepIndex].type === "roundRest") start(); }
 
 els.start.addEventListener("click", () => {
+  if (workout.mode === "cards") {
+    unlockAudio();
+    if (steps[stepIndex].type === "done") { loadWorkout(currentIndex); return; }
+    if (!running && card.i < 0) { start(); drawCard(); return; }   // first tap: start the clock and flip
+    if (!running) { start(); return; }                            // paused: keep going
+    drawCard();
+    return;
+  }
   if (workout.mode === "reps") {
     const st = steps[stepIndex];
     unlockAudio(); keepAwake();
@@ -378,7 +495,10 @@ els.start.addEventListener("click", () => {
   }
   running ? pause() : start();
 });
-els.skip.addEventListener("click", () => { if (steps[stepIndex].type !== "done") { nextStep(false); autoStartRest(); } });
+els.skip.addEventListener("click", () => {
+  if (workout.mode === "cards") { if (running) pause(); return; }
+  if (steps[stepIndex].type !== "done") { nextStep(false); autoStartRest(); }
+});
 els.reset.addEventListener("click", () => { releaseWake(); loadWorkout(currentIndex); });
 els.sound.addEventListener("click", () => {
   soundOn = !soundOn;

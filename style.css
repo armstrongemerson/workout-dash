@@ -187,6 +187,25 @@ button:focus-visible, select:focus-visible { outline: 3px solid var(--chalk); ou
 .stations img { grid-column: 1 / -1; width: 100%; max-height: 12vh; aspect-ratio: 1; object-fit: contain; margin-top: 4px; }
 .stations .why { grid-column: 1 / -1; font-size: 14px; }
 
+/* ---------- Card Deck Challenge ---------- */
+.time.clocktext { font-size: clamp(44px, 6.5vw, 84px); }
+.playcard {
+  display: inline-grid; place-items: center; align-content: center; gap: 2px;
+  width: 92px; height: 128px; margin: 0 auto 8px; border-radius: 12px;
+  background: #fff; color: var(--floor); border: 3px solid var(--work);
+  font-family: var(--display); font-weight: 800; line-height: 1;
+  box-shadow: 0 6px 16px rgba(0,0,0,.35);
+  animation: card-flip .35s ease-out;
+}
+.playcard .r { font-size: 48px; }
+.playcard .s { font-size: 40px; }
+.playcard.red { color: #D7263D; }
+.playcard.joker { background: var(--work); }
+.playcard.joker .r { font-size: 52px; }
+.playcard.joker .s { font-size: 20px; letter-spacing: .06em; }
+@keyframes card-flip { from { transform: rotateY(90deg) scale(.9); } to { transform: none; } }
+button:disabled { opacity: .4; }
+
 /* ---------- phone / iPad portrait ---------- */
 @media (max-width: 900px) {
   .main { grid-template-columns: 1fr; }
@@ -222,6 +241,12 @@ button:focus-visible, select:focus-visible { outline: 3px solid var(--chalk); ou
   .menu-btn { order: 2; }
   .ring { width: min(38vw, 150px); }
   .time { font-size: 56px; }
+  .time.clocktext { font-size: 38px; }
+  .playcard { width: 68px; height: 94px; border-radius: 10px; margin: 0 0 6px; }
+  .playcard .r { font-size: 36px; }
+  .playcard .s { font-size: 30px; }
+  .playcard.joker .r { font-size: 38px; }
+  .playcard.joker .s { font-size: 15px; }
   .next { max-width: 150px; text-align: left; font-size: 15px; }
   .figure img { max-height: 28vh; }
   /* Buttons stay pinned to the bottom of a phone screen, so the timer never scrolls away from Pause */
