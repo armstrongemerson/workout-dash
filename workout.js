@@ -130,37 +130,43 @@ const WORKOUTS = [
     ]
   },
   {
-    name: "Core Workout",
+    name: "Six Pack Builder",
     group: "Do at home workouts",
     equipment: [],
     mode: "reps",
-    note: "Done with 3 rounds and still have energy? Do the whole workout again!",
+    note: "A strong core = a faster swing and harder throws. Done with 3 rounds and still have energy? Do the whole workout again!",
     finish: "Still have energy? Tap Again and do the whole workout one more time!",
     rounds: 3,
     roundRest: 60,
     exercises: [
-      { name: "Plank",             gif: "gifs/plank.svg",             seconds: 30, cues: ["Knees down is fine", "Straight line, tight belly"] },
-      { name: "Dead Bugs",         gif: "gifs/dead-bugs.svg",         reps: 10, unit: "per side", cues: ["Lie on your back", "Reach opposite arm and leg out"] },
-      { name: "Side Plank",        gif: "gifs/side-plank.svg",        seconds: 20, perSide: true, cues: ["Hips up", "Switch sides at the beep"] },
-      { name: "Mountain Climbers", gif: "gifs/mountain-climbers.svg", reps: 10, unit: "per leg", cues: ["Hips low", "Drive knees to chest"] },
-      { name: "Superman Holds",    gif: "gifs/superman.svg",          reps: 10, cues: ["Lie on your stomach", "Lift arms and legs, hold 2 seconds"] }
+      { name: "Plank",             gif: "gifs/plank.svg",             seconds: 45, cues: ["Straight line, tight belly", "Squeeze your glutes"] },
+      { name: "Dead Bugs",         gif: "gifs/dead-bugs.svg",         reps: 12, unit: "per side", cues: ["Low back stays on the floor", "Reach opposite arm and leg out"] },
+      { name: "Bicycle Crunches",  gif: "gifs/bicycle-crunches.svg",  reps: 15, unit: "per side", cues: ["Elbow to the opposite knee", "Slow and controlled"] },
+      { name: "Russian Twists",    gif: "gifs/russian-twists.svg",    reps: 15, unit: "per side", cues: ["Lean back, feet up if you can", "Turn your shoulders, not just your arms"], why: "Same twist as your swing" },
+      { name: "Side Plank",        gif: "gifs/side-plank.svg",        seconds: 30, perSide: true, cues: ["Hips up", "Switch sides at the beep"] },
+      { name: "Leg Raises",        gif: "gifs/leg-raises.svg",        reps: 12, cues: ["Legs straight, lower slowly", "Low back stays down"] },
+      { name: "Mountain Climbers", gif: "gifs/mountain-climbers.svg", reps: 20, unit: "per leg", cues: ["Hips low", "Drive knees to chest, fast"] },
+      { name: "Superman Holds",    gif: "gifs/superman.svg",          reps: 12, cues: ["Lie on your stomach", "Lift arms and legs, hold 2 seconds"] }
     ]
   },
   {
-    name: "Arm Workout",
+    name: "Strong Arms",
     group: "Do at home workouts",
-    equipment: [],
+    equipment: ["Sturdy chair or couch"],
     mode: "reps",
-    note: "Done with 3 rounds and still have energy? Do the whole workout again!",
+    note: "Strong arms and shoulders = harder throws and healthy arms. Done with 3 rounds and still have energy? Do the whole workout again!",
     finish: "Still have energy? Tap Again and do the whole workout one more time!",
     rounds: 3,
     roundRest: 60,
     exercises: [
       { name: "Arm Circles",         gif: "gifs/arm-circles.svg",           reps: 20, unit: "each way", cues: ["Arms straight out to the sides", "Small circles forward, then back"] },
-      { name: "Coach Em's Push-Ups", gif: "gifs/hand-release-push-ups.svg", reps: 10, cues: ["Hand-release push-ups", "Chest to the floor, lift hands, push up"] },
-      { name: "Shoulder Taps",       gif: "gifs/plank-shoulder-taps.svg",   reps: 10, unit: "per side", cues: ["High plank, feet wide", "Tap the other shoulder, hips still"] },
+      { name: "Inchworms",           gif: "gifs/inchworms.svg",             reps: 6, cues: ["Bend over, walk hands out to a plank", "Walk hands back, stand up"] },
+      { name: "Coach Em's Push-Ups", gif: "gifs/hand-release-push-ups.svg", reps: 12, cues: ["Hand-release push-ups", "Chest to the floor, lift hands, push up"] },
+      { name: "Chair Dips",          gif: "gifs/chair-dips.svg",            reps: 12, cues: ["Hands on the edge of a sturdy chair", "Bend elbows straight back, push up"] },
+      { name: "Shoulder Taps",       gif: "gifs/plank-shoulder-taps.svg",   reps: 12, unit: "per side", cues: ["High plank, feet wide", "Tap the other shoulder, hips still"] },
+      { name: "Plank Up-Downs",      gif: "gifs/plank-up-downs.svg",        reps: 10, cues: ["Elbows down, then hands up", "Keep hips from rocking"] },
       { name: "Y-T-W Raises",        gif: "gifs/y-t-w-raises.svg",          reps: 10, cues: ["Lie on your belly, thumbs up", "Make a Y, then T, then W"], why: "Arm care for throwers" },
-      { name: "Bear Crawl",          gif: "gifs/bear-crawl.svg",            reps: 8, unit: "steps forward and back", cues: ["Knees hover just off the floor", "Slow and steady, back flat"] }
+      { name: "Bear Crawl",          gif: "gifs/bear-crawl.svg",            reps: 10, unit: "each way", cues: ["Steps forward, then back", "Knees hover off the floor, back flat"] }
     ]
   },
   {
